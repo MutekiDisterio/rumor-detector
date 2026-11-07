@@ -1,0 +1,99 @@
+// Типи відповідей C# API / C# API response types
+
+export type ModelName = 'rules' | 'tfidf_logreg' | 'xlmr'
+
+export interface TokenWeight {
+  token: string
+  weight: number
+}
+
+export interface ModelResult {
+  model: ModelName
+  probability: number
+  label: 'Rumor' | 'NonRumor'
+  explanation: TokenWeight[]
+  latencyMs: number
+}
+
+export interface AnalysisResponse {
+  id: string
+  text: string
+  createdAt: string
+  results: ModelResult[]
+}
+
+export interface HistoryItem {
+  id: string
+  textPreview: string
+  createdAt: string
+  topModel: string
+  probability: number
+  label: string
+}
+
+export interface PagedResult<T> {
+  items: T[]
+  page: number
+  pageSize: number
+  totalCount: number
+}
+
+export interface ModelInfo {
+  name: ModelName
+  displayName: string
+  description: string
+  version: string
+  metrics: Record<string, number>
+}
+
+export interface DatasetThreadShort {
+  id: string
+  event: string
+  textPreview: string
+  label: string
+  veracity: string | null
+  replyCount: number
+}
+
+export interface DatasetReply {
+  id: string
+  parentId: string | null
+  text: string
+  stance: string | null
+  createdAt: string
+}
+
+export interface DatasetThread {
+  id: string
+  event: string
+  text: string
+  label: string
+  veracity: string | null
+  authorName: string
+  authorFollowers: number
+  authorVerified: boolean
+  createdAt: string
+  replies: DatasetReply[]
+}
+
+export interface DatasetStats {
+  totalThreads: number
+  totalReplies: number
+  byEvent: { event: string; rumors: number; nonRumors: number }[]
+}
+
+export interface MetricRow {
+  name: string
+  precision: number
+  recall: number
+  f1: number
+  accuracy: number
+}
+
+export interface Experiments {
+  evaluation: string
+  models: MetricRow[]
+  perEvent: ({ event: string; size: number } & Record<string, number | string>)[]
+  confusion: Record<string, number[][]>
+  topTokens: { rumor: TokenWeight[]; nonRumor: TokenWeight[] }
+}

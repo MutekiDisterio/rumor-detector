@@ -1,0 +1,68 @@
+:root {
+  --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0;
+  --primary: #3b82f6; --rumor: #dc2626; --news: #16a34a; --mid: #f59e0b;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { margin: 0 0 8px; font-size: 1.6rem; }
+h3, h4 { margin: 0 0 8px; }
+code { background: #eef2f7; padding: 1px 5px; border-radius: 4px; }
+
+.navbar { display: flex; align-items: center; gap: 24px; padding: 12px 24px; background: #0f172a; color: #fff; flex-wrap: wrap; }
+.navbar .logo { font-weight: 700; }
+.navbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.navbar a { color: #cbd5e1; text-decoration: none; padding: 6px 12px; border-radius: 6px; }
+.navbar a.active, .navbar a:hover { background: #1e293b; color: #fff; }
+.container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+textarea, select, input[type=file] { font: inherit; padding: 10px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+textarea { width: 100%; resize: vertical; margin: 12px 0; }
+button { font: inherit; padding: 8px 16px; border: none; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.link { background: none; color: var(--primary); padding: 0 4px; }
+
+.row { display: flex; gap: 12px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-top: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 16px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.clickable { cursor: pointer; }
+.card.active { border-color: var(--primary); }
+.sticky { position: sticky; top: 16px; }
+.muted { color: var(--muted); }
+.examples { color: var(--muted); font-size: .9rem; }
+.error { background: #fef2f2; color: var(--rumor); border: 1px solid #fecaca; padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+
+.badge { padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.badge-rumor { background: #fee2e2; color: var(--rumor); }
+.badge-news { background: #dcfce7; color: var(--news); }
+.text-rumor { color: var(--rumor); font-weight: 600; }
+.text-news { color: var(--news); font-weight: 600; }
+
+.gauge { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+.gauge-track { flex: 1; height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.gauge-fill { height: 100%; transition: width .4s; }
+.gauge-fill.high { background: var(--rumor); }
+.gauge-fill.mid { background: var(--mid); }
+.gauge-fill.low { background: var(--news); }
+.gauge-value { font-weight: 700; min-width: 44px; text-align: right; }
+
+.tokens { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.tokens li { padding: 2px 8px; border-radius: 6px; font-size: .85rem; }
+.tokens li.pos { background: #fee2e2; }
+.tokens li.neg { background: #dcfce7; }
+.analyzed-text { line-height: 1.7; white-space: pre-wrap; }
+mark.mark-rumor { background: #fecaca; border-radius: 3px; padding: 0 2px; }
+mark.mark-news { background: #bbf7d0; border-radius: 3px; padding: 0 2px; }
+
+.table { width: 100%; border-collapse: collapse; background: #fff; }
+.table th, .table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+.table tr.clickable:hover { background: #f1f5f9; }
+.confusion { border-collapse: collapse; }
+.confusion th, .confusion td { padding: 10px 14px; border: 1px solid var(--border); text-align: center; }
+
+.thread-tree .reply { border-left: 2px solid var(--border); padding: 4px 0 4px 10px; margin: 4px 0; font-size: .9rem; }
+.stance { font-size: .7rem; padding: 1px 6px; border-radius: 4px; margin-right: 6px; background: #e2e8f0; }
+.stance-deny { background: #fee2e2; } .stance-query { background: #fef3c7; } .stance-support { background: #dcfce7; }
