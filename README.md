@@ -9,7 +9,7 @@ Coursework: rumor detection with machine learning using post text and user react
 React (Vite, TS)  →  ASP.NET Core 8 Web API  →  Python FastAPI (ML inference)
      :3000                  :5000                        :8000
                               ↓
-                        PostgreSQL :5432
+                        PostgreSQL :5433
 ```
 
 | Папка | Що всередині |

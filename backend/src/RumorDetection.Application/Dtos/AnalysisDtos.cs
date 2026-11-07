@@ -4,12 +4,12 @@ namespace RumorDetection.Application.Dtos;
 
 /// <summary>Запит на аналіз одного тексту / Single text analysis request</summary>
 public record AnalyzeRequestDto(
-    [property: Required, MinLength(10), MaxLength(5000)] string Text,
+    [Required, MinLength(10), MaxLength(5000)] string Text,
     string Model = "tfidf_logreg");
 
 /// <summary>Запит на порівняння всіх моделей / Compare-all-models request</summary>
 public record CompareRequestDto(
-    [property: Required, MinLength(10), MaxLength(5000)] string Text);
+    [Required, MinLength(10), MaxLength(5000)] string Text);
 
 /// <summary>Слово та його внесок у рішення / A token and its contribution to the decision</summary>
 public record TokenWeightDto(string Token, double Weight);

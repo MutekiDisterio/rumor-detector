@@ -33,9 +33,26 @@ def parse_date(value: str) -> str:
         return "1970-01-01T00:00:00+00:00"
 
 
-def read_json(path: Path) -> dict:
-    with path.open(encoding="utf-8") as f:
-        return json.load(f)
+def is_real_file(path: Path) -> bool:
+    """
+    Пропускає службові файли macOS (._*, .DS_Store), які є в архіві PHEME.
+    Skips macOS metadata files (._*, .DS_Store) present in the PHEME archive.
+    """
+    return not path.name.startswith(".")
+
+
+def json_files(folder: Path) -> list[Path]:
+    return sorted(p for p in folder.glob("*.json") if is_real_file(p))
+
+
+def read_json(path: Path) -> dict | None:
+    """Читає JSON; биті файли пропускає з попередженням / Reads JSON; skips broken files with a warning."""
+    try:
+        with path.open(encoding="utf-8") as f:
+            return json.load(f)
+    except (UnicodeDecodeError, json.JSONDecodeError) as e:
+        print(f"  ! пропущено / skipped {path.name}: {e.__class__.__name__}")
+        return None
 
 
 def veracity_from_annotation(path: Path) -> str | None:
@@ -43,6 +60,8 @@ def veracity_from_annotation(path: Path) -> str | None:
     if not path.exists():
         return None
     a = read_json(path)
+    if a is None:
+        return "unverified"
     if str(a.get("misinformation")) == "1":
         return "false"
     if str(a.get("true")) == "1":
@@ -53,15 +72,19 @@ def veracity_from_annotation(path: Path) -> str | None:
 def parse_thread(thread_dir: Path, event: str, is_rumor: bool) -> dict | None:
     # У різних версіях PHEME папка зветься source-tweets або source-tweet
     # Different PHEME versions name the folder source-tweets or source-tweet
-    src_files = list((thread_dir / "source-tweets").glob("*.json")) or list((thread_dir / "source-tweet").glob("*.json"))
+    src_files = json_files(thread_dir / "source-tweets") or json_files(thread_dir / "source-tweet")
     if not src_files:
         return None
     src = read_json(src_files[0])
+    if src is None:
+        return None
     user = src.get("user", {})
 
     replies = []
-    for rf in sorted((thread_dir / "reactions").glob("*.json")):
+    for rf in json_files(thread_dir / "reactions"):
         r = read_json(rf)
+        if r is None:
+            continue
         if str(r.get("id_str", r.get("id"))) == str(src.get("id_str", src.get("id"))):
             continue  # деякі дампи дублюють пост / some dumps duplicate the source
         replies.append({
@@ -94,14 +117,18 @@ def main() -> None:
     args.out.mkdir(parents=True, exist_ok=True)
 
     threads = []
-    for event_dir in sorted(p for p in args.root.iterdir() if p.is_dir()):
+    for event_dir in sorted(p for p in args.root.iterdir() if p.is_dir() and is_real_file(p)):
         event = event_dir.name.replace("-all-rnr-threads", "")
         for folder, is_rumor in (("rumours", True), ("non-rumours", False)):
-            for thread_dir in sorted(p for p in (event_dir / folder).glob("*") if p.is_dir()):
+            for thread_dir in sorted(p for p in (event_dir / folder).glob("*") if p.is_dir() and is_real_file(p)):
                 t = parse_thread(thread_dir, event, is_rumor)
                 if t:
                     threads.append(t)
         print(f"[{event}] гілок / threads: {sum(1 for t in threads if t['event'] == event)}")
+
+    if not threads:
+        print("Не знайдено жодної гілки — перевірте шлях --root / No threads found — check the --root path")
+        return
 
     with (args.out / "pheme_threads.json").open("w", encoding="utf-8") as f:
         json.dump(threads, f, ensure_ascii=False)

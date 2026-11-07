@@ -2,6 +2,8 @@ pandas>=2.2
 numpy>=1.26
 scikit-learn>=1.5
 joblib>=1.4
+# Потрібен, бо правила імпортуються з ml/service / Needed because rules are imported from ml/service
+pydantic>=2.7
 matplotlib>=3.8
 seaborn>=0.13
 jupyter>=1.0
