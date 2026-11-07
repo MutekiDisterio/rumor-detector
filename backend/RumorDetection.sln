@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{0690D6C2-572B-4AF8-A1AF-6D9FB3F8527D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RumorDetection.Api", "src\RumorDetection.Api\RumorDetection.Api.csproj", "{523C477E-09CB-4C0A-9D2F-0B752E76D640}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RumorDetection.Application", "src\RumorDetection.Application\RumorDetection.Application.csproj", "{668D4489-44CD-4661-B782-F1E5608610E1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RumorDetection.Domain", "src\RumorDetection.Domain\RumorDetection.Domain.csproj", "{26ACA3F2-D689-4EF9-8335-0451F0FD6546}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RumorDetection.Infrastructure", "src\RumorDetection.Infrastructure\RumorDetection.Infrastructure.csproj", "{F05122B3-3CCD-4265-BAC5-61B0DE6CF5F1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{C50141BA-250F-4733-A96A-1E01A8C7448B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RumorDetection.Tests", "tests\RumorDetection.Tests\RumorDetection.Tests.csproj", "{EDAF1301-A4F8-40AC-B968-13F0A663D6F3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{523C477E-09CB-4C0A-9D2F-0B752E76D640}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{523C477E-09CB-4C0A-9D2F-0B752E76D640}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{523C477E-09CB-4C0A-9D2F-0B752E76D640}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{523C477E-09CB-4C0A-9D2F-0B752E76D640}.Release|Any CPU.Build.0 = Release|Any CPU
+		{668D4489-44CD-4661-B782-F1E5608610E1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{668D4489-44CD-4661-B782-F1E5608610E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{668D4489-44CD-4661-B782-F1E5608610E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{668D4489-44CD-4661-B782-F1E5608610E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{26ACA3F2-D689-4EF9-8335-0451F0FD6546}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{26ACA3F2-D689-4EF9-8335-0451F0FD6546}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{26ACA3F2-D689-4EF9-8335-0451F0FD6546}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{26ACA3F2-D689-4EF9-8335-0451F0FD6546}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F05122B3-3CCD-4265-BAC5-61B0DE6CF5F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F05122B3-3CCD-4265-BAC5-61B0DE6CF5F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F05122B3-3CCD-4265-BAC5-61B0DE6CF5F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F05122B3-3CCD-4265-BAC5-61B0DE6CF5F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EDAF1301-A4F8-40AC-B968-13F0A663D6F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDAF1301-A4F8-40AC-B968-13F0A663D6F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDAF1301-A4F8-40AC-B968-13F0A663D6F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDAF1301-A4F8-40AC-B968-13F0A663D6F3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{523C477E-09CB-4C0A-9D2F-0B752E76D640} = {0690D6C2-572B-4AF8-A1AF-6D9FB3F8527D}
+		{668D4489-44CD-4661-B782-F1E5608610E1} = {0690D6C2-572B-4AF8-A1AF-6D9FB3F8527D}
+		{26ACA3F2-D689-4EF9-8335-0451F0FD6546} = {0690D6C2-572B-4AF8-A1AF-6D9FB3F8527D}
+		{F05122B3-3CCD-4265-BAC5-61B0DE6CF5F1} = {0690D6C2-572B-4AF8-A1AF-6D9FB3F8527D}
+		{EDAF1301-A4F8-40AC-B968-13F0A663D6F3} = {C50141BA-250F-4733-A96A-1E01A8C7448B}
+	EndGlobalSection
+EndGlobal

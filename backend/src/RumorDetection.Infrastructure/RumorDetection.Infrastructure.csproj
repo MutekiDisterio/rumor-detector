@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Дає доступ до DI, HttpClientFactory, IConfiguration / Gives access to DI, HttpClientFactory, IConfiguration -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RumorDetection.Application\RumorDetection.Application.csproj" />
+    <ProjectReference Include="..\RumorDetection.Domain\RumorDetection.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
