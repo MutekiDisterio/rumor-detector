@@ -14,32 +14,27 @@ public static class DbSeeder
 {
     public static async Task SeedAsync(AppDbContext db, string? phemeJsonPath, ILogger logger, CancellationToken ct = default)
     {
-        if (!await db.MlModels.AnyAsync(ct))
+        // Опис і метрики моделей оновлюються при кожному старті (upsert), тож нові цифри
+        // потрапляють і в уже створену базу.
+        // Model descriptions and metrics are upserted on every startup, so new numbers
+        // also reach an existing database.
+        foreach (var model in ModelDefinitions)
         {
-            // Метрики оновите після експериментів (з ml/research/results/metrics.json)
-            // Update metrics after experiments (from ml/research/results/metrics.json)
-            db.MlModels.AddRange(
-                new MlModelInfo
-                {
-                    Name = "rules", DisplayName = "Базова лінія (правила)",
-                    Description = "Евристики: маркери непевності, знаки оклику, CAPS, відсутність посилань",
-                    MetricsJson = """{"precision":0,"recall":0,"f1":0}"""
-                },
-                new MlModelInfo
-                {
-                    Name = "tfidf_logreg", DisplayName = "TF-IDF + Logistic Regression",
-                    Description = "Класична модель на словах і символьних n-грамах",
-                    MetricsJson = """{"precision":0,"recall":0,"f1":0}"""
-                },
-                new MlModelInfo
-                {
-                    Name = "xlmr", DisplayName = "XLM-RoBERTa",
-                    Description = "Багатомовний трансформер, дотренований на PHEME",
-                    MetricsJson = """{"precision":0,"recall":0,"f1":0}"""
-                });
-            await db.SaveChangesAsync(ct);
-            logger.LogInformation("Додано опис моделей / Seeded model descriptions");
+            var existing = await db.MlModels.FirstOrDefaultAsync(m => m.Name == model.Name, ct);
+            if (existing is null)
+            {
+                db.MlModels.Add(model);
+            }
+            else
+            {
+                existing.DisplayName = model.DisplayName;
+                existing.Description = model.Description;
+                existing.Version = model.Version;
+                existing.MetricsJson = model.MetricsJson;
+            }
         }
+        await db.SaveChangesAsync(ct);
+        logger.LogInformation("Опис моделей оновлено / Model descriptions updated");
 
         if (string.IsNullOrWhiteSpace(phemeJsonPath) || !File.Exists(phemeJsonPath))
         {
@@ -71,6 +66,37 @@ public static class DbSeeder
         await db.SaveChangesAsync(ct);
         logger.LogInformation("Імпортовано {Count} гілок PHEME / Imported {Count} PHEME threads", threads.Count, threads.Count);
     }
+
+    /// <summary>
+    /// Метрики на відкладеній події charliehebdo (2079 гілок) з ml/research/scripts/eval_xlmr.py —
+    /// єдина оцінка, де всі три моделі порівнюються в однакових умовах.
+    /// Metrics on the held-out charliehebdo event (2079 threads) from ml/research/scripts/eval_xlmr.py —
+    /// the only evaluation where all three models are compared under the same conditions.
+    /// </summary>
+    private static IEnumerable<MlModelInfo> ModelDefinitions =>
+    [
+        new()
+        {
+            Name = "rules", DisplayName = "Базова лінія (правила)", Version = "1.0",
+            Description = "Евристики без навчання: маркери непевності, знаки оклику, CAPS, питання, відсутність посилань. " +
+                          "Метрики — на відкладеній події charliehebdo.",
+            MetricsJson = """{"precision":0.718,"recall":0.586,"f1":0.597,"accuracy":0.798}"""
+        },
+        new()
+        {
+            Name = "tfidf_logreg", DisplayName = "TF-IDF + Logistic Regression", Version = "1.0",
+            Description = "TF-IDF по словах і біграмах + логістична регресія з балансуванням класів. " +
+                          "Метрики — на відкладеній події charliehebdo.",
+            MetricsJson = """{"precision":0.751,"recall":0.783,"f1":0.764,"accuracy":0.827}"""
+        },
+        new()
+        {
+            Name = "xlmr", DisplayName = "XLM-RoBERTa", Version = "1.0",
+            Description = "Багатомовний трансформер xlm-roberta-base, дотренований у Colab на 8 подіях PHEME. " +
+                          "Метрики — на відкладеній події charliehebdo.",
+            MetricsJson = """{"precision":0.740,"recall":0.794,"f1":0.757,"accuracy":0.813}"""
+        }
+    ];
 
     // Формат файлу, який генерує ml/research/scripts/export_pheme.py
     // File format produced by ml/research/scripts/export_pheme.py

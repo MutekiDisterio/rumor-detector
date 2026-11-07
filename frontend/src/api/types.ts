@@ -96,4 +96,11 @@ export interface Experiments {
   perEvent: ({ event: string; size: number } & Record<string, number | string>)[]
   confusion: Record<string, number[][]>
   topTokens: { rumor: TokenWeight[]; nonRumor: TokenWeight[] }
+  /** Порівняння всіх моделей на одній відкладеній події (eval_xlmr.py) / All models on one held-out event */
+  heldOut?: {
+    event: string
+    size: number
+    models: MetricRow[]
+    confusion: Record<string, number[][]>
+  }
 }

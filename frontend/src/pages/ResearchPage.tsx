@@ -64,6 +64,34 @@ export function ResearchPage() {
         </ResponsiveContainer>
       </div>
 
+      {data.heldOut && (
+        <div className="card">
+          <h3>Усі три моделі на події «{data.heldOut.event}» ({data.heldOut.size} гілок)</h3>
+          <p className="muted">
+            XLM-R тренувалась у Colab на всіх подіях, крім цієї, тому чесно порівнювати її з іншими можна лише тут.
+          </p>
+          <table className="table">
+            <thead><tr><th>Модель</th><th>Precision</th><th>Recall</th><th>F1</th><th>Accuracy</th></tr></thead>
+            <tbody>
+              {data.heldOut.models.map((m) => (
+                <tr key={m.name}>
+                  <td>{label(m.name)}</td>
+                  <td>{m.precision.toFixed(3)}</td>
+                  <td>{m.recall.toFixed(3)}</td>
+                  <td><b>{m.f1.toFixed(3)}</b></td>
+                  <td>{m.accuracy.toFixed(3)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="grid-3">
+            {Object.entries(data.heldOut.confusion).map(([name, m]) => (
+              <ConfusionMatrix key={name} title={label(name)} matrix={m} />
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="card">
         <h3>F1 за подіями (leave-one-event-out)</h3>
         <ResponsiveContainer width="100%" height={300}>
