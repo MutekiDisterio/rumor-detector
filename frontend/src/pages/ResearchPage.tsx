@@ -9,6 +9,24 @@ import { ErrorBox } from '../components/ErrorBox'
 const COLORS = ['#94a3b8', '#3b82f6', '#8b5cf6']
 const label = (name: string) => MODEL_LABELS[name as ModelName] ?? name
 
+// Підписи варіантів і ознак з train_reactions.py / Labels for train_reactions.py variants and features
+const VARIANT_LABELS: Record<string, string> = {
+  text: 'Тільки текст',
+  reactions: 'Тільки реакції',
+  combined: 'Текст + реакції',
+}
+const FEATURE_LABELS: Record<string, string> = {
+  reply_count_log: 'Кількість відповідей (log)',
+  question_share: 'Частка відповідей з «?»',
+  doubt_share: 'Частка відповідей із сумнівом',
+  deny_share: 'Частка відповідей із запереченням',
+  first_reply_min_log: 'Хвилин до першої відповіді (log)',
+  replies_first_hour: 'Частка відповідей у першу годину',
+  author_followers_log: 'Підписники автора (log)',
+  author_verified: 'Верифікований автор',
+  source_has_url: 'Є посилання в пості',
+}
+const variantLabel = (v: string) => VARIANT_LABELS[v] ?? v
 
 
 /** Результати експериментів з ml/research/results/experiments.json */
@@ -105,6 +123,58 @@ export function ResearchPage() {
           </BarChart>
         </ResponsiveContainer>
       </div>
+
+      {data.reactions && (
+        <div className="card">
+          <h3>Текст чи реакції?</h3>
+          <p className="muted">
+            Логістична регресія на трьох наборах ознак, оцінка {data.reactions.evaluation}.
+          </p>
+          <table className="table">
+            <thead><tr><th>Ознаки</th><th>Precision</th><th>Recall</th><th>F1</th><th>Accuracy</th></tr></thead>
+            <tbody>
+              {data.reactions.models.map((m) => (
+                <tr key={m.name}>
+                  <td>{variantLabel(m.name)}</td>
+                  <td>{m.precision.toFixed(3)}</td>
+                  <td>{m.recall.toFixed(3)}</td>
+                  <td><b>{m.f1.toFixed(3)}</b></td>
+                  <td>{m.accuracy.toFixed(3)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={data.reactions.perEvent}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="event" />
+              <YAxis domain={[0, 1]} />
+              <Tooltip />
+              <Legend formatter={variantLabel} />
+              {data.reactions.models.map((m, i) => (
+                <Bar key={m.name} dataKey={m.name} name={m.name} fill={COLORS[i % COLORS.length]} />
+              ))}
+            </BarChart>
+          </ResponsiveContainer>
+          <h4>Вплив ознак реакцій (+ → чутка, − → новина)</h4>
+          <table className="table">
+            <thead><tr><th>Ознака</th><th>Вага</th><th>Середнє: чутки</th><th>Середнє: не чутки</th></tr></thead>
+            <tbody>
+              {data.reactions.featureWeights.map((w) => {
+                const mean = data.reactions!.featureMeans.find((m) => m.feature === w.feature)
+                return (
+                  <tr key={w.feature}>
+                    <td>{FEATURE_LABELS[w.feature] ?? w.feature}</td>
+                    <td className={w.weight > 0 ? 'text-rumor' : 'text-news'}>{w.weight > 0 ? '+' : ''}{w.weight.toFixed(3)}</td>
+                    <td>{mean?.rumor.toFixed(3)}</td>
+                    <td>{mean?.nonRumor.toFixed(3)}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       <div className="grid-3">
         {Object.entries(data.confusion).map(([name, m]) => (
