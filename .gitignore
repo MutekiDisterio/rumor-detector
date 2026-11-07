@@ -1,0 +1,28 @@
+# .NET
+bin/
+obj/
+.vs/
+*.user
+
+# Node
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Дані та моделі (великі файли) / Data and models (large files)
+data/*
+!data/README.md
+ml/models/*
+!ml/models/.gitkeep
+ml/research/results/figures/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store

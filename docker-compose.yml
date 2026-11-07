@@ -1,0 +1,56 @@
+# Запуск усієї системи / Run the whole system:  docker compose up --build
+# Фронтенд / Frontend: http://localhost:3000   API (Swagger): http://localhost:5000/swagger   ML: http://localhost:8000/docs
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rumors
+      POSTGRES_USER: rumors
+      POSTGRES_PASSWORD: rumors
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rumors -d rumors"]
+      interval: 5s
+      retries: 10
+
+  ml:
+    build:
+      context: ./ml
+      dockerfile: service/Dockerfile
+    volumes:
+      - ./ml/models:/models:ro
+    ports:
+      - "8000:8000"
+
+  api:
+    build: ./backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__Default: Host=db;Port=5432;Database=rumors;Username=rumors;Password=rumors
+      MlService__BaseUrl: http://ml:8000
+      Dataset__PhemeJsonPath: /data/pheme_threads.json
+      Dataset__ExperimentsJsonPath: /experiments/experiments.json
+    volumes:
+      - ./data:/data:ro
+      - ./ml/research/results:/experiments:ro
+    ports:
+      - "5000:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      ml:
+        condition: service_started
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
