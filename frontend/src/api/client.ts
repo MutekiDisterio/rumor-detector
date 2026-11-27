@@ -8,7 +8,9 @@ import type {
 const BASE = import.meta.env.VITE_API_URL ?? ''
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${BASE}${path}`, init)
+  // no-store: браузер не кешує відповіді API (інакше видно старі результати)
+  // no-store: the browser does not cache API responses (otherwise stale results show)
+  const res = await fetch(`${BASE}${path}`, { cache: 'no-store', ...init })
   if (!res.ok) {
     // C# повертає ProblemDetails / C# returns ProblemDetails
     const problem = await res.json().catch(() => null)

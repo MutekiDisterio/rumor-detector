@@ -28,6 +28,17 @@ const FEATURE_LABELS: Record<string, string> = {
 }
 const variantLabel = (v: string) => VARIANT_LABELS[v] ?? v
 
+// Підписи варіантів абляції / Ablation variant labels
+const ABLATION_LABELS: Record<string, string> = {
+  rules: 'Правила (ручні ваги)',
+  tfidf_raw: 'TF-IDF, сирий текст',
+  tfidf_norm: '+ нормалізація',
+  tfidf_mask: '+ маскування теми',
+  tfidf_mask_style: '+ стильові ознаки',
+  style_only: 'Лише стильові ознаки (навчені ваги)',
+}
+const ablationLabel = (v: string) => ABLATION_LABELS[v] ?? v
+const pct = (x: number) => `${Math.round(x * 100)}%`
 
 /** Результати експериментів з ml/research/results/experiments.json */
 export function ResearchPage() {
@@ -104,9 +115,103 @@ export function ResearchPage() {
           </table>
           <div className="grid-3">
             {Object.entries(data.heldOut.confusion).map(([name, m]) => (
-              <ConfusionMatrix key={name} title={label(name)} matrix={m} />
+              <ConfusionMatrix key={name} title={name === 'ensemble' ? 'Ансамбль TF-IDF + XLM-R' : label(name)} matrix={m} />
             ))}
           </div>
+          {data.heldOut.complementarity && (() => {
+            const c = data.heldOut.complementarity
+            return (
+              <>
+                <h4>H2: чи помиляються TF-IDF і XLM-R на різних постах?</h4>
+                <table className="table">
+                  <tbody>
+                    <tr><td>Пости, де моделі не погодились</td><td><b>{c.disagreements}</b> ({pct(c.disagreementRate)})</td></tr>
+                    <tr><td>З них права TF-IDF / XLM-R</td><td>{c.tfidfRightOnDisagreement} / {c.xlmrRightOnDisagreement}</td></tr>
+                    <tr><td>Узгодженість прогнозів (κ Коена)</td><td>{c.cohenKappa.toFixed(3)}</td></tr>
+                    <tr><td>F1 ансамблю (середнє ймовірностей)</td><td><b>{c.ensemble.f1.toFixed(3)}</b></td></tr>
+                    <tr><td>F1 «оракула» (права хоч одна модель) — стеля для ансамблю</td><td>{c.oracle.f1.toFixed(3)}</td></tr>
+                  </tbody>
+                </table>
+              </>
+            )
+          })()}
+        </div>
+      )}
+
+      {data.ablation && (
+        <div className="card">
+          <h3>Абляція: що дає кожен крок підготовки тексту</h3>
+          <p className="muted">Оцінка: {data.ablation.evaluation}. Сітка C: {data.ablation.cGrid.join(', ')}.</p>
+          <table className="table">
+            <thead><tr><th>Варіант</th><th>Precision</th><th>Recall</th><th>F1</th><th>Accuracy</th><th>C (медіана)</th></tr></thead>
+            <tbody>
+              {data.ablation.variants.map((v) => (
+                <tr key={v.name}>
+                  <td>{ablationLabel(v.name)}</td>
+                  <td>{v.precision.toFixed(3)}</td>
+                  <td>{v.recall.toFixed(3)}</td>
+                  <td><b>{v.f1.toFixed(3)}</b></td>
+                  <td>{v.accuracy.toFixed(3)}</td>
+                  <td>{v.C ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h4>H1: залежність від теми</h4>
+          <table className="table">
+            <thead><tr><th>Варіант</th><th>F1, випадковий поділ</th><th>F1, нові події (LOEO)</th><th>Розрив</th></tr></thead>
+            <tbody>
+              {data.ablation.generalizationGap.map((g) => (
+                <tr key={g.name}>
+                  <td>{ablationLabel(g.name)}</td>
+                  <td>{g.randomF1.toFixed(3)}</td>
+                  <td>{g.loeoF1.toFixed(3)}</td>
+                  <td className={g.gap > 0 ? 'text-rumor' : 'text-news'}>{g.gap > 0 ? '+' : ''}{g.gap.toFixed(3)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            Частка «тематичних» ознак серед найсильніших ({data.ablation.topicSpecificity.raw.topK} на клас, ≥{pct(data.ablation.topicSpecificity.raw.threshold)} входжень з однієї події):
+            сирий текст — <b>{pct(data.ablation.topicSpecificity.raw.shareTopicSpecific)}</b>,
+            з маскуванням — <b>{pct(data.ablation.topicSpecificity.mask.shareTopicSpecific)}</b>.
+          </p>
+          <table className="table">
+            <thead><tr><th>Ознака (сирий текст)</th><th>Клас</th><th>Вага</th><th>Найчастіша подія</th><th>Частка</th></tr></thead>
+            <tbody>
+              {data.ablation.topicSpecificity.raw.features.slice(0, 10).map((f) => (
+                <tr key={f.token}>
+                  <td>{f.token}</td>
+                  <td>{f.class === 'rumor' ? 'чутка' : 'не чутка'}</td>
+                  <td>{f.weight.toFixed(2)}</td>
+                  <td>{f.topEvent}</td>
+                  <td className={f.eventShare >= data.ablation!.topicSpecificity.raw.threshold ? 'text-rumor' : ''}>{pct(f.eventShare)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {data.ablation.lexicalSimilarity.length > 0 && (
+            <>
+              <h4>H3: лексична близькість події і перевага тексту над реакціями</h4>
+              {data.ablation.h3 && (
+                <p>Кореляція Спірмена ρ = <b>{data.ablation.h3.spearman.toFixed(3)}</b> (p = {data.ablation.h3.pValue.toFixed(3)}, n = {data.ablation.h3.n}).</p>
+              )}
+              <table className="table">
+                <thead><tr><th>Подія</th><th>Близькість до інших подій</th><th>F1 текст − F1 реакції</th></tr></thead>
+                <tbody>
+                  {[...data.ablation.lexicalSimilarity].sort((a, b) => a.similarity - b.similarity).map((r) => (
+                    <tr key={r.event}>
+                      <td>{r.event}</td>
+                      <td>{r.similarity.toFixed(3)}</td>
+                      <td className={r.textMinusReactions > 0 ? 'text-news' : 'text-rumor'}>{r.textMinusReactions > 0 ? '+' : ''}{r.textMinusReactions.toFixed(3)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
         </div>
       )}
 

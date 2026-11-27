@@ -110,5 +110,31 @@ export interface Experiments {
     size: number
     models: MetricRow[]
     confusion: Record<string, number[][]>
+    /** H2: взаємодоповнюваність TF-IDF і XLM-R / complementarity */
+    complementarity?: {
+      disagreementRate: number
+      disagreements: number
+      tfidfRightOnDisagreement: number
+      xlmrRightOnDisagreement: number
+      cohenKappa: number
+      ensemble: Omit<MetricRow, 'name'>
+      oracle: Omit<MetricRow, 'name'>
+    }
+  }
+  /** Абляція і гіпотези H1, H3, H4 (train_ablation.py) / Ablation and hypotheses */
+  ablation?: {
+    evaluation: string
+    cGrid: number[]
+    variants: (MetricRow & { C: number | null })[]
+    perEvent: ({ event: string; size: number } & Record<string, number | string>)[]
+    generalizationGap: { name: string; randomF1: number; loeoF1: number; gap: number }[]
+    topicSpecificity: Record<'raw' | 'mask', {
+      threshold: number
+      topK: number
+      shareTopicSpecific: number
+      features: { token: string; weight: number; class: string; topEvent: string; eventShare: number }[]
+    }>
+    lexicalSimilarity: { event: string; similarity: number; textMinusReactions: number }[]
+    h3: { spearman: number; pValue: number; n: number } | null
   }
 }
