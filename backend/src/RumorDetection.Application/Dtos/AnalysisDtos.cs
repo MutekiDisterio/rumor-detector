@@ -29,11 +29,15 @@ public record AnalysisResponseDto(
     DateTime CreatedAt,
     IReadOnlyList<ModelResultDto> Results);
 
-/// <summary>Короткий запис історії / Short history item</summary>
+/// <summary>
+/// Короткий запис особистої історії. Id — ідентифікатор запису історії, не аналізу.
+/// Short personal history item. Id is the history entry id, not the analysis id.
+/// </summary>
 public record HistoryItemDto(
     Guid Id,
     string TextPreview,
     DateTime CreatedAt,
+    string Models,
     string TopModel,
     double Probability,
     string Label);

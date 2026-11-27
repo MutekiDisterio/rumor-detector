@@ -21,6 +21,9 @@ public class ErrorHandlingMiddleware(RequestDelegate next, ILogger<ErrorHandling
             {
                 ValidationException => (StatusCodes.Status400BadRequest, "Помилка валідації / Validation error"),
                 NotFoundException => (StatusCodes.Status404NotFound, "Не знайдено / Not found"),
+                ConflictException => (StatusCodes.Status409Conflict, "Конфлікт / Conflict"),
+                AuthenticationFailedException => (StatusCodes.Status401Unauthorized, "Помилка входу / Sign-in failed"),
+                UnauthorizedAccessException => (StatusCodes.Status401Unauthorized, "Потрібен вхід / Sign-in required"),
                 MlServiceUnavailableException => (StatusCodes.Status503ServiceUnavailable, "ML-сервіс недоступний / ML service unavailable"),
                 _ => (StatusCodes.Status500InternalServerError, "Внутрішня помилка / Internal error")
             };

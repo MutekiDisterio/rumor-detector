@@ -23,7 +23,7 @@ public class FakeMlClient(double probability = 0.8) : IMlServiceClient
         Task.FromResult<IReadOnlyList<string>>(["rules", "tfidf_logreg", "xlmr"]);
 }
 
-/// <summary>Репозиторій у пам'яті / In-memory repository</summary>
+/// <summary>Репозиторій аналізів у пам'яті / In-memory analysis repository</summary>
 public class InMemoryAnalysisRepository : IAnalysisRepository
 {
     public List<AnalysisRequest> Items { get; } = new();
@@ -53,3 +53,64 @@ public class InMemoryAnalysisRepository : IAnalysisRepository
     public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
 }
 
+/// <summary>
+/// Історія в пам'яті; щоб імітувати Include, підставляє аналіз з репозиторію аналізів.
+/// In-memory history; to mimic Include it attaches the analysis from the analysis repository.
+/// </summary>
+public class InMemoryHistoryRepository(InMemoryAnalysisRepository analyses) : IHistoryRepository
+{
+    public List<HistoryEntry> Items { get; } = new();
+
+    private HistoryEntry Attach(HistoryEntry e)
+    {
+        e.AnalysisRequest = analyses.Items.FirstOrDefault(a => a.Id == e.AnalysisRequestId);
+        return e;
+    }
+
+    public Task<(IReadOnlyList<HistoryEntry> Items, int Total)> GetPageAsync(Guid userId, int page, int pageSize, CancellationToken ct = default)
+    {
+        var mine = Items.Where(h => h.UserId == userId).OrderByDescending(h => h.CreatedAt).ToList();
+        return Task.FromResult<(IReadOnlyList<HistoryEntry>, int)>(
+            (mine.Skip((page - 1) * pageSize).Take(pageSize).Select(Attach).ToList(), mine.Count));
+    }
+
+    public Task<HistoryEntry?> GetAsync(Guid userId, Guid entryId, CancellationToken ct = default)
+    {
+        var e = Items.FirstOrDefault(h => h.Id == entryId && h.UserId == userId);
+        return Task.FromResult(e is null ? null : Attach(e));
+    }
+
+    public Task AddAsync(HistoryEntry entry, CancellationToken ct = default)
+    {
+        Items.Add(entry);
+        return Task.CompletedTask;
+    }
+
+    public Task DeleteAsync(HistoryEntry entry, CancellationToken ct = default)
+    {
+        Items.Remove(entry);
+        return Task.CompletedTask;
+    }
+
+    public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
+}
+
+/// <summary>Користувачі в пам'яті / In-memory users</summary>
+public class InMemoryUserRepository : IUserRepository
+{
+    public List<User> Items { get; } = new();
+
+    public Task<User?> GetByEmailAsync(string email, CancellationToken ct = default) =>
+        Task.FromResult(Items.FirstOrDefault(u => u.Email == email));
+
+    public Task<User?> GetByIdAsync(Guid id, CancellationToken ct = default) =>
+        Task.FromResult(Items.FirstOrDefault(u => u.Id == id));
+
+    public Task AddAsync(User user, CancellationToken ct = default)
+    {
+        Items.Add(user);
+        return Task.CompletedTask;
+    }
+
+    public Task SaveChangesAsync(CancellationToken ct = default) => Task.CompletedTask;
+}

@@ -8,11 +8,12 @@ public class AnalysisServiceTests
 {
     private const string SampleText = "Кажуть, що у центрі міста перекрили всі дороги!!!";
 
-    private static (AnalysisService Service, FakeMlClient Ml, InMemoryAnalysisRepository Repo) Create(double p = 0.8)
+    private static (AnalysisService Service, FakeMlClient Ml, InMemoryHistoryRepository History) Create(double p = 0.8)
     {
         var ml = new FakeMlClient(p);
         var repo = new InMemoryAnalysisRepository();
-        return (new AnalysisService(ml, repo), ml, repo);
+        var history = new InMemoryHistoryRepository(repo);
+        return (new AnalysisService(ml, repo, history), ml, history);
     }
 
     [Fact]
@@ -76,20 +77,25 @@ public class AnalysisServiceTests
     }
 
     [Fact]
-    public async Task Delete_Throws_WhenNotFound()
+    public async Task Analyze_Anonymous_DoesNotWriteHistory()
     {
-        var (service, _, _) = Create();
-        await Assert.ThrowsAsync<NotFoundException>(() => service.DeleteAsync(Guid.NewGuid()));
+        var (service, _, history) = Create();
+
+        await service.AnalyzeAsync(SampleText, "rules", userId: null);
+
+        Assert.Empty(history.Items);
     }
 
     [Fact]
-    public async Task History_ReturnsSavedItems()
+    public async Task Analyze_SignedIn_WritesHistoryEntry()
     {
-        var (service, _, _) = Create();
-        await service.AnalyzeAsync(SampleText, "rules");
+        var (service, _, history) = Create();
+        var userId = Guid.NewGuid();
 
-        var history = await service.GetHistoryAsync(1, 10);
+        await service.CompareAsync(SampleText, userId);
 
-        Assert.Equal(1, history.TotalCount);
+        var entry = Assert.Single(history.Items);
+        Assert.Equal(userId, entry.UserId);
+        Assert.Equal("rules,tfidf_logreg,xlmr", entry.Models);
     }
 }

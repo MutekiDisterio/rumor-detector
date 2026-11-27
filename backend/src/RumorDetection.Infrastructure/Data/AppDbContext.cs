@@ -10,6 +10,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<MlModelInfo> MlModels => Set<MlModelInfo>();
     public DbSet<DatasetThread> DatasetThreads => Set<DatasetThread>();
     public DbSet<DatasetReply> DatasetReplies => Set<DatasetReply>();
+    public DbSet<User> Users => Set<User>();
+    public DbSet<HistoryEntry> HistoryEntries => Set<HistoryEntry>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

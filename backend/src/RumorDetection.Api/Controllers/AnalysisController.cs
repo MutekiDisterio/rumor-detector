@@ -1,9 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
+using RumorDetection.Api.Auth;
 using RumorDetection.Application.Dtos;
 using RumorDetection.Application.Interfaces;
 
 namespace RumorDetection.Api.Controllers;
 
+/// <summary>
+/// Аналіз доступний усім; якщо користувач увійшов, перевірка потрапляє в його історію.
+/// Analysis is open to everyone; if the user is signed in, the check goes into their history.
+/// </summary>
 [ApiController]
 [Route("api/analysis")]
 public class AnalysisController(IAnalysisService service) : ControllerBase
@@ -11,12 +16,12 @@ public class AnalysisController(IAnalysisService service) : ControllerBase
     /// <summary>Аналіз тексту однією моделлю / Analyze text with one model</summary>
     [HttpPost]
     public async Task<ActionResult<AnalysisResponseDto>> Analyze(AnalyzeRequestDto dto, CancellationToken ct) =>
-        Ok(await service.AnalyzeAsync(dto.Text, dto.Model, ct));
+        Ok(await service.AnalyzeAsync(dto.Text, dto.Model, User.GetUserId(), ct));
 
     /// <summary>Порівняння всіх моделей на одному тексті / Compare all models on one text</summary>
     [HttpPost("compare")]
     public async Task<ActionResult<AnalysisResponseDto>> Compare(CompareRequestDto dto, CancellationToken ct) =>
-        Ok(await service.CompareAsync(dto.Text, ct));
+        Ok(await service.CompareAsync(dto.Text, User.GetUserId(), ct));
 
     /// <summary>
     /// Пакетний аналіз: CSV з колонкою text (або один текст на рядок).
@@ -36,23 +41,6 @@ public class AnalysisController(IAnalysisService service) : ControllerBase
         if (lines.Count > 0 && lines[0].Equals("text", StringComparison.OrdinalIgnoreCase))
             lines.RemoveAt(0);
 
-        return Ok(await service.AnalyzeBatchAsync(lines, model, ct));
-    }
-
-    /// <summary>Історія перевірок / Analysis history</summary>
-    [HttpGet("history")]
-    public async Task<ActionResult<PagedResult<HistoryItemDto>>> History(
-        [FromQuery] int page = 1, [FromQuery] int pageSize = 20, CancellationToken ct = default) =>
-        Ok(await service.GetHistoryAsync(page, pageSize, ct));
-
-    [HttpGet("{id:guid}")]
-    public async Task<ActionResult<AnalysisResponseDto>> Get(Guid id, CancellationToken ct) =>
-        Ok(await service.GetByIdAsync(id, ct));
-
-    [HttpDelete("{id:guid}")]
-    public async Task<IActionResult> Delete(Guid id, CancellationToken ct)
-    {
-        await service.DeleteAsync(id, ct);
-        return NoContent();
+        return Ok(await service.AnalyzeBatchAsync(lines, model, User.GetUserId(), ct));
     }
 }

@@ -20,6 +20,8 @@ public static class DependencyInjection
         services.AddScoped<IAnalysisRepository, AnalysisRepository>();
         services.AddScoped<IModelInfoRepository, ModelInfoRepository>();
         services.AddScoped<IDatasetRepository, DatasetRepository>();
+        services.AddScoped<IUserRepository, UserRepository>();
+        services.AddScoped<IHistoryRepository, HistoryRepository>();
 
         services.Configure<MlServiceOptions>(config.GetSection(MlServiceOptions.SectionName));
         services.AddHttpClient<IMlServiceClient, MlServiceClient>((sp, client) =>

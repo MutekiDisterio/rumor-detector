@@ -73,3 +73,34 @@ public class DatasetReplyConfiguration : IEntityTypeConfiguration<DatasetReply>
     }
 }
 
+public class UserConfiguration : IEntityTypeConfiguration<User>
+{
+    public void Configure(EntityTypeBuilder<User> b)
+    {
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.Email).HasMaxLength(256).IsRequired();
+        b.HasIndex(x => x.Email).IsUnique(); // один акаунт на email / one account per email
+        b.Property(x => x.DisplayName).HasMaxLength(64);
+        b.Property(x => x.PasswordHash).IsRequired();
+        b.HasMany(x => x.History)
+            .WithOne(h => h.User)
+            .HasForeignKey(h => h.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+public class HistoryEntryConfiguration : IEntityTypeConfiguration<HistoryEntry>
+{
+    public void Configure(EntityTypeBuilder<HistoryEntry> b)
+    {
+        b.HasKey(x => x.Id);
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.Models).HasMaxLength(100);
+        b.HasIndex(x => new { x.UserId, x.CreatedAt });
+        b.HasOne(x => x.AnalysisRequest)
+            .WithMany()
+            .HasForeignKey(x => x.AnalysisRequestId)
+            .OnDelete(DeleteBehavior.Cascade);
+    }
+}
