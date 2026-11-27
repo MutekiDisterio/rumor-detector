@@ -1,0 +1,1361 @@
+{
+  "evaluation": "leave-one-event-out",
+  "models": [
+    {
+      "name": "rules",
+      "precision": 0.6953,
+      "recall": 0.5733,
+      "f1": 0.5421,
+      "accuracy": 0.6702
+    },
+    {
+      "name": "tfidf_logreg",
+      "precision": 0.713,
+      "recall": 0.6628,
+      "f1": 0.6685,
+      "accuracy": 0.7197
+    }
+  ],
+  "perEvent": [
+    {
+      "event": "charliehebdo",
+      "size": 2079,
+      "rules": 0.5965,
+      "tfidf_logreg": 0.764
+    },
+    {
+      "event": "ebola-essien",
+      "size": 14,
+      "rules": 0.1765,
+      "tfidf_logreg": 0.3913
+    },
+    {
+      "event": "ferguson",
+      "size": 1143,
+      "rules": 0.5271,
+      "tfidf_logreg": 0.5724
+    },
+    {
+      "event": "germanwings-crash",
+      "size": 469,
+      "rules": 0.5494,
+      "tfidf_logreg": 0.6594
+    },
+    {
+      "event": "gurlitt",
+      "size": 138,
+      "rules": 0.4265,
+      "tfidf_logreg": 0.5655
+    },
+    {
+      "event": "ottawashooting",
+      "size": 890,
+      "rules": 0.4609,
+      "tfidf_logreg": 0.7002
+    },
+    {
+      "event": "prince-toronto",
+      "size": 233,
+      "rules": 0.1944,
+      "tfidf_logreg": 0.1063
+    },
+    {
+      "event": "putinmissing",
+      "size": 238,
+      "rules": 0.4529,
+      "tfidf_logreg": 0.4491
+    },
+    {
+      "event": "sydneysiege",
+      "size": 1221,
+      "rules": 0.5372,
+      "tfidf_logreg": 0.6662
+    }
+  ],
+  "confusion": {
+    "rules": [
+      [
+        3852,
+        171
+      ],
+      [
+        1948,
+        454
+      ]
+    ],
+    "tfidf_logreg": [
+      [
+        3574,
+        449
+      ],
+      [
+        1352,
+        1050
+      ]
+    ]
+  },
+  "topTokens": {
+    "rumor": [
+      {
+        "token": "prince",
+        "weight": 5.844
+      },
+      {
+        "token": "banksy",
+        "weight": 5.741
+      },
+      {
+        "token": "soldier",
+        "weight": 4.682
+      },
+      {
+        "token": "robbery",
+        "weight": 4.575
+      },
+      {
+        "token": "toronto",
+        "weight": 4.429
+      },
+      {
+        "token": "breaking",
+        "weight": 4.271
+      },
+      {
+        "token": "reports",
+        "weight": 4.093
+      },
+      {
+        "token": "hostage",
+        "weight": 3.994
+      },
+      {
+        "token": "dead",
+        "weight": 3.561
+      },
+      {
+        "token": "hostages",
+        "weight": 3.367
+      },
+      {
+        "token": "gunmen",
+        "weight": 3.192
+      },
+      {
+        "token": "shot",
+        "weight": 3.143
+      },
+      {
+        "token": "coup",
+        "weight": 3.09
+      },
+      {
+        "token": "suspect",
+        "weight": 3.051
+      },
+      {
+        "token": "cafe",
+        "weight": 2.993
+      },
+      {
+        "token": "pilot",
+        "weight": 2.875
+      },
+      {
+        "token": "was",
+        "weight": 2.774
+      },
+      {
+        "token": "cirillo",
+        "weight": 2.708
+      },
+      {
+        "token": "nathan",
+        "weight": 2.701
+      },
+      {
+        "token": "injured",
+        "weight": 2.657
+      }
+    ],
+    "nonRumor": [
+      {
+        "token": "charliehebdo",
+        "weight": -4.883
+      },
+      {
+        "token": "jesuischarlie",
+        "weight": -3.796
+      },
+      {
+        "token": "illridewithyou",
+        "weight": -2.861
+      },
+      {
+        "token": "ferguson",
+        "weight": -2.819
+      },
+      {
+        "token": "my",
+        "weight": -2.651
+      },
+      {
+        "token": "ferguson http",
+        "weight": -2.579
+      },
+      {
+        "token": "in ferguson",
+        "weight": -2.381
+      },
+      {
+        "token": "muslims",
+        "weight": -2.345
+      },
+      {
+        "token": "you",
+        "weight": -2.191
+      },
+      {
+        "token": "we",
+        "weight": -2.156
+      },
+      {
+        "token": "should",
+        "weight": -2.091
+      },
+      {
+        "token": "again",
+        "weight": -2.045
+      },
+      {
+        "token": "solidarity",
+        "weight": -2.022
+      },
+      {
+        "token": "terror",
+        "weight": -2.006
+      },
+      {
+        "token": "cartoons",
+        "weight": -1.971
+      },
+      {
+        "token": "over",
+        "weight": -1.967
+      },
+      {
+        "token": "re",
+        "weight": -1.967
+      },
+      {
+        "token": "charlie",
+        "weight": -1.955
+      },
+      {
+        "token": "the",
+        "weight": -1.909
+      },
+      {
+        "token": "site",
+        "weight": -1.876
+      }
+    ]
+  },
+  "heldOut": {
+    "event": "charliehebdo",
+    "size": 2079,
+    "models": [
+      {
+        "name": "rules",
+        "precision": 0.7183,
+        "recall": 0.5861,
+        "f1": 0.5965,
+        "accuracy": 0.798
+      },
+      {
+        "name": "tfidf_logreg",
+        "precision": 0.7506,
+        "recall": 0.7832,
+        "f1": 0.764,
+        "accuracy": 0.8268
+      },
+      {
+        "name": "xlmr",
+        "precision": 0.7396,
+        "recall": 0.7939,
+        "f1": 0.7574,
+        "accuracy": 0.8129
+      },
+      {
+        "name": "ensemble",
+        "precision": 0.7478,
+        "recall": 0.8011,
+        "f1": 0.766,
+        "accuracy": 0.8206
+      }
+    ],
+    "confusion": {
+      "rules": [
+        [
+          1564,
+          57
+        ],
+        [
+          363,
+          95
+        ]
+      ],
+      "tfidf_logreg": [
+        [
+          1396,
+          225
+        ],
+        [
+          135,
+          323
+        ]
+      ],
+      "xlmr": [
+        [
+          1342,
+          279
+        ],
+        [
+          110,
+          348
+        ]
+      ],
+      "ensemble": [
+        [
+          1355,
+          266
+        ],
+        [
+          107,
+          351
+        ]
+      ]
+    },
+    "complementarity": {
+      "disagreementRate": 0.1227,
+      "disagreements": 255,
+      "tfidfRightOnDisagreement": 142,
+      "xlmrRightOnDisagreement": 113,
+      "cohenKappa": 0.698,
+      "ensemble": {
+        "precision": 0.7478,
+        "recall": 0.8011,
+        "f1": 0.766,
+        "accuracy": 0.8206
+      },
+      "oracle": {
+        "precision": 0.8211,
+        "recall": 0.8572,
+        "f1": 0.8366,
+        "accuracy": 0.8812
+      }
+    }
+  },
+  "reactions": {
+    "evaluation": "leave-one-event-out",
+    "models": [
+      {
+        "name": "text",
+        "precision": 0.713,
+        "recall": 0.6628,
+        "f1": 0.6685,
+        "accuracy": 0.7197
+      },
+      {
+        "name": "reactions",
+        "precision": 0.5766,
+        "recall": 0.5818,
+        "f1": 0.5696,
+        "accuracy": 0.5763
+      },
+      {
+        "name": "combined",
+        "precision": 0.7125,
+        "recall": 0.6671,
+        "f1": 0.6734,
+        "accuracy": 0.7212
+      }
+    ],
+    "perEvent": [
+      {
+        "event": "charliehebdo",
+        "size": 2079,
+        "text": 0.764,
+        "reactions": 0.5957,
+        "combined": 0.7621
+      },
+      {
+        "event": "ebola-essien",
+        "size": 14,
+        "text": 0.3913,
+        "reactions": 0.3333,
+        "combined": 0.4167
+      },
+      {
+        "event": "ferguson",
+        "size": 1143,
+        "text": 0.5724,
+        "reactions": 0.4815,
+        "combined": 0.569
+      },
+      {
+        "event": "germanwings-crash",
+        "size": 469,
+        "text": 0.6594,
+        "reactions": 0.4439,
+        "combined": 0.7004
+      },
+      {
+        "event": "gurlitt",
+        "size": 138,
+        "text": 0.5655,
+        "reactions": 0.6232,
+        "combined": 0.601
+      },
+      {
+        "event": "ottawashooting",
+        "size": 890,
+        "text": 0.7002,
+        "reactions": 0.5419,
+        "combined": 0.6958
+      },
+      {
+        "event": "prince-toronto",
+        "size": 233,
+        "text": 0.1063,
+        "reactions": 0.3169,
+        "combined": 0.1025
+      },
+      {
+        "event": "putinmissing",
+        "size": 238,
+        "text": 0.4491,
+        "reactions": 0.5266,
+        "combined": 0.444
+      },
+      {
+        "event": "sydneysiege",
+        "size": 1221,
+        "text": 0.6662,
+        "reactions": 0.5662,
+        "combined": 0.6715
+      }
+    ],
+    "featureWeights": [
+      {
+        "feature": "reply_count_log",
+        "weight": -0.429
+      },
+      {
+        "feature": "replies_first_hour",
+        "weight": 0.371
+      },
+      {
+        "feature": "author_followers_log",
+        "weight": 0.21
+      },
+      {
+        "feature": "first_reply_min_log",
+        "weight": 0.101
+      },
+      {
+        "feature": "doubt_share",
+        "weight": 0.099
+      },
+      {
+        "feature": "author_verified",
+        "weight": 0.093
+      },
+      {
+        "feature": "source_has_url",
+        "weight": -0.07
+      },
+      {
+        "feature": "deny_share",
+        "weight": 0.064
+      },
+      {
+        "feature": "question_share",
+        "weight": 0.055
+      }
+    ],
+    "featureMeans": [
+      {
+        "feature": "reply_count_log",
+        "rumor": 2.092,
+        "nonRumor": 2.367
+      },
+      {
+        "feature": "question_share",
+        "rumor": 0.129,
+        "nonRumor": 0.128
+      },
+      {
+        "feature": "doubt_share",
+        "rumor": 0.019,
+        "nonRumor": 0.014
+      },
+      {
+        "feature": "deny_share",
+        "rumor": 0.018,
+        "nonRumor": 0.016
+      },
+      {
+        "feature": "first_reply_min_log",
+        "rumor": 2.101,
+        "nonRumor": 2.118
+      },
+      {
+        "feature": "replies_first_hour",
+        "rumor": 0.67,
+        "nonRumor": 0.577
+      },
+      {
+        "feature": "author_followers_log",
+        "rumor": 11.401,
+        "nonRumor": 10.753
+      },
+      {
+        "feature": "author_verified",
+        "rumor": 0.591,
+        "nonRumor": 0.48
+      },
+      {
+        "feature": "source_has_url",
+        "rumor": 0.646,
+        "nonRumor": 0.661
+      }
+    ]
+  },
+  "ablation": {
+    "evaluation": "leave-one-event-out, C — вкладена крос-валідація за подіями / nested CV by events",
+    "cGrid": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "variants": [
+      {
+        "name": "rules",
+        "precision": 0.6953,
+        "recall": 0.5733,
+        "f1": 0.5421,
+        "accuracy": 0.6702,
+        "C": null
+      },
+      {
+        "name": "tfidf_raw",
+        "precision": 0.7037,
+        "recall": 0.6635,
+        "f1": 0.6694,
+        "accuracy": 0.716,
+        "C": 0.5
+      },
+      {
+        "name": "tfidf_norm",
+        "precision": 0.7048,
+        "recall": 0.6664,
+        "f1": 0.6725,
+        "accuracy": 0.7175,
+        "C": 0.5
+      },
+      {
+        "name": "tfidf_mask",
+        "precision": 0.7036,
+        "recall": 0.6572,
+        "f1": 0.6625,
+        "accuracy": 0.7136,
+        "C": 0.25
+      },
+      {
+        "name": "tfidf_mask_style",
+        "precision": 0.7089,
+        "recall": 0.6647,
+        "f1": 0.6707,
+        "accuracy": 0.7188,
+        "C": 0.5
+      },
+      {
+        "name": "style_only",
+        "precision": 0.6176,
+        "recall": 0.6102,
+        "f1": 0.6121,
+        "accuracy": 0.6473,
+        "C": 0.25
+      }
+    ],
+    "perEvent": [
+      {
+        "event": "charliehebdo",
+        "size": 2079,
+        "rules": 0.5965,
+        "tfidf_raw": 0.7667,
+        "tfidf_norm": 0.7642,
+        "tfidf_mask": 0.7571,
+        "tfidf_mask_style": 0.7324,
+        "style_only": 0.6202
+      },
+      {
+        "event": "ebola-essien",
+        "size": 14,
+        "rules": 0.1765,
+        "tfidf_raw": 0.3636,
+        "tfidf_norm": 0.3913,
+        "tfidf_mask": 0.4167,
+        "tfidf_mask_style": 0.4615,
+        "style_only": 0.3333
+      },
+      {
+        "event": "ferguson",
+        "size": 1143,
+        "rules": 0.5271,
+        "tfidf_raw": 0.5761,
+        "tfidf_norm": 0.5672,
+        "tfidf_mask": 0.5691,
+        "tfidf_mask_style": 0.5895,
+        "style_only": 0.5316
+      },
+      {
+        "event": "germanwings-crash",
+        "size": 469,
+        "rules": 0.5494,
+        "tfidf_raw": 0.685,
+        "tfidf_norm": 0.7235,
+        "tfidf_mask": 0.6678,
+        "tfidf_mask_style": 0.6973,
+        "style_only": 0.6359
+      },
+      {
+        "event": "gurlitt",
+        "size": 138,
+        "rules": 0.4265,
+        "tfidf_raw": 0.4692,
+        "tfidf_norm": 0.4878,
+        "tfidf_mask": 0.4975,
+        "tfidf_mask_style": 0.4641,
+        "style_only": 0.4985
+      },
+      {
+        "event": "ottawashooting",
+        "size": 890,
+        "rules": 0.4609,
+        "tfidf_raw": 0.703,
+        "tfidf_norm": 0.6932,
+        "tfidf_mask": 0.6928,
+        "tfidf_mask_style": 0.6671,
+        "style_only": 0.563
+      },
+      {
+        "event": "prince-toronto",
+        "size": 233,
+        "rules": 0.1944,
+        "tfidf_raw": 0.1025,
+        "tfidf_norm": 0.0911,
+        "tfidf_mask": 0.0795,
+        "tfidf_mask_style": 0.1882,
+        "style_only": 0.3401
+      },
+      {
+        "event": "putinmissing",
+        "size": 238,
+        "rules": 0.4529,
+        "tfidf_raw": 0.4326,
+        "tfidf_norm": 0.4337,
+        "tfidf_mask": 0.4326,
+        "tfidf_mask_style": 0.5568,
+        "style_only": 0.6033
+      },
+      {
+        "event": "sydneysiege",
+        "size": 1221,
+        "rules": 0.5372,
+        "tfidf_raw": 0.677,
+        "tfidf_norm": 0.6867,
+        "tfidf_mask": 0.6737,
+        "tfidf_mask_style": 0.6798,
+        "style_only": 0.6119
+      }
+    ],
+    "generalizationGap": [
+      {
+        "name": "tfidf_raw",
+        "randomF1": 0.836,
+        "loeoF1": 0.6694,
+        "gap": 0.1666
+      },
+      {
+        "name": "tfidf_mask",
+        "randomF1": 0.8196,
+        "loeoF1": 0.6625,
+        "gap": 0.1571
+      }
+    ],
+    "topicSpecificity": {
+      "raw": {
+        "threshold": 0.8,
+        "topK": 20,
+        "events": [
+          "charliehebdo",
+          "ebola-essien",
+          "ferguson",
+          "germanwings-crash",
+          "gurlitt",
+          "ottawashooting",
+          "prince-toronto",
+          "putinmissing",
+          "sydneysiege"
+        ],
+        "shareTopicSpecific": 0.45,
+        "features": [
+          {
+            "token": "prince",
+            "weight": 5.844,
+            "class": "rumor",
+            "topEvent": "prince-toronto",
+            "eventShare": 0.991
+          },
+          {
+            "token": "banksy",
+            "weight": 5.741,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          },
+          {
+            "token": "soldier",
+            "weight": 4.682,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 0.988
+          },
+          {
+            "token": "robbery",
+            "weight": 4.575,
+            "class": "rumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.971
+          },
+          {
+            "token": "toronto",
+            "weight": 4.429,
+            "class": "rumor",
+            "topEvent": "prince-toronto",
+            "eventShare": 0.962
+          },
+          {
+            "token": "breaking",
+            "weight": 4.271,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.305
+          },
+          {
+            "token": "reports",
+            "weight": 4.093,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.384
+          },
+          {
+            "token": "hostage",
+            "weight": 3.994,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.557
+          },
+          {
+            "token": "dead",
+            "weight": 3.561,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.484
+          },
+          {
+            "token": "hostages",
+            "weight": 3.367,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.747
+          },
+          {
+            "token": "gunmen",
+            "weight": 3.192,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.795
+          },
+          {
+            "token": "shot",
+            "weight": 3.143,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 0.525
+          },
+          {
+            "token": "coup",
+            "weight": 3.09,
+            "class": "rumor",
+            "topEvent": "putinmissing",
+            "eventShare": 1.0
+          },
+          {
+            "token": "suspect",
+            "weight": 3.051,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 0.354
+          },
+          {
+            "token": "cafe",
+            "weight": 2.993,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.996
+          },
+          {
+            "token": "pilot",
+            "weight": 2.875,
+            "class": "rumor",
+            "topEvent": "germanwings-crash",
+            "eventShare": 1.0
+          },
+          {
+            "token": "was",
+            "weight": 2.774,
+            "class": "rumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.384
+          },
+          {
+            "token": "cirillo",
+            "weight": 2.708,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 1.0
+          },
+          {
+            "token": "nathan",
+            "weight": 2.701,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 1.0
+          },
+          {
+            "token": "injured",
+            "weight": 2.657,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.452
+          },
+          {
+            "token": "charliehebdo",
+            "weight": -4.883,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          },
+          {
+            "token": "jesuischarlie",
+            "weight": -3.796,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          },
+          {
+            "token": "illridewithyou",
+            "weight": -2.861,
+            "class": "nonRumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.99
+          },
+          {
+            "token": "ferguson",
+            "weight": -2.819,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.997
+          },
+          {
+            "token": "my",
+            "weight": -2.651,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.373
+          },
+          {
+            "token": "ferguson http",
+            "weight": -2.579,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 1.0
+          },
+          {
+            "token": "in ferguson",
+            "weight": -2.381,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 1.0
+          },
+          {
+            "token": "muslims",
+            "weight": -2.345,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.585
+          },
+          {
+            "token": "you",
+            "weight": -2.191,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.274
+          },
+          {
+            "token": "we",
+            "weight": -2.156,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.36
+          },
+          {
+            "token": "should",
+            "weight": -2.091,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.473
+          },
+          {
+            "token": "again",
+            "weight": -2.045,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.543
+          },
+          {
+            "token": "solidarity",
+            "weight": -2.022,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.636
+          },
+          {
+            "token": "terror",
+            "weight": -2.006,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.671
+          },
+          {
+            "token": "cartoons",
+            "weight": -1.971,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          },
+          {
+            "token": "over",
+            "weight": -1.967,
+            "class": "nonRumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.441
+          },
+          {
+            "token": "re",
+            "weight": -1.967,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.349
+          },
+          {
+            "token": "charlie",
+            "weight": -1.955,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          },
+          {
+            "token": "the",
+            "weight": -1.909,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.323
+          },
+          {
+            "token": "site",
+            "weight": -1.876,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.373
+          }
+        ]
+      },
+      "mask": {
+        "threshold": 0.8,
+        "topK": 20,
+        "events": [
+          "charliehebdo",
+          "ebola-essien",
+          "ferguson",
+          "germanwings-crash",
+          "gurlitt",
+          "ottawashooting",
+          "prince-toronto",
+          "putinmissing",
+          "sydneysiege"
+        ],
+        "shareTopicSpecific": 0.35,
+        "features": [
+          {
+            "token": "prince",
+            "weight": 5.102,
+            "class": "rumor",
+            "topEvent": "prince-toronto",
+            "eventShare": 0.99
+          },
+          {
+            "token": "soldier",
+            "weight": 5.021,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 0.988
+          },
+          {
+            "token": "robbery",
+            "weight": 4.49,
+            "class": "rumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.971
+          },
+          {
+            "token": "hostage",
+            "weight": 4.479,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.556
+          },
+          {
+            "token": "banksy",
+            "weight": 4.286,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          },
+          {
+            "token": "reports",
+            "weight": 4.102,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.384
+          },
+          {
+            "token": "hostages",
+            "weight": 3.81,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.745
+          },
+          {
+            "token": "dead",
+            "weight": 3.475,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.484
+          },
+          {
+            "token": "breaking",
+            "weight": 3.453,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.317
+          },
+          {
+            "token": "coup",
+            "weight": 3.384,
+            "class": "rumor",
+            "topEvent": "putinmissing",
+            "eventShare": 1.0
+          },
+          {
+            "token": "cafe",
+            "weight": 3.18,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.996
+          },
+          {
+            "token": "suspect",
+            "weight": 3.071,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 0.354
+          },
+          {
+            "token": "shot",
+            "weight": 3.069,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 0.525
+          },
+          {
+            "token": "toronto",
+            "weight": 2.9,
+            "class": "rumor",
+            "topEvent": "prince-toronto",
+            "eventShare": 0.958
+          },
+          {
+            "token": "nathan",
+            "weight": 2.889,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 1.0
+          },
+          {
+            "token": "gunman",
+            "weight": 2.886,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.564
+          },
+          {
+            "token": "flag",
+            "weight": 2.873,
+            "class": "rumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.913
+          },
+          {
+            "token": "cirillo",
+            "weight": 2.859,
+            "class": "rumor",
+            "topEvent": "ottawashooting",
+            "eventShare": 1.0
+          },
+          {
+            "token": "hall",
+            "weight": 2.77,
+            "class": "rumor",
+            "topEvent": "prince-toronto",
+            "eventShare": 0.955
+          },
+          {
+            "token": "gunmen",
+            "weight": 2.733,
+            "class": "rumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.795
+          },
+          {
+            "token": "my",
+            "weight": -2.624,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.373
+          },
+          {
+            "token": "hashtagtoken urltoken",
+            "weight": -2.43,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.371
+          },
+          {
+            "token": "muslims",
+            "weight": -2.418,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.585
+          },
+          {
+            "token": "cartoons",
+            "weight": -2.37,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          },
+          {
+            "token": "urltoken",
+            "weight": -2.302,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.374
+          },
+          {
+            "token": "solidarity",
+            "weight": -2.28,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.647
+          },
+          {
+            "token": "you",
+            "weight": -2.258,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.274
+          },
+          {
+            "token": "we",
+            "weight": -2.194,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.36
+          },
+          {
+            "token": "should",
+            "weight": -2.182,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.473
+          },
+          {
+            "token": "again",
+            "weight": -2.15,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.543
+          },
+          {
+            "token": "terror",
+            "weight": -2.128,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.667
+          },
+          {
+            "token": "the",
+            "weight": -1.947,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.323
+          },
+          {
+            "token": "re",
+            "weight": -1.914,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.349
+          },
+          {
+            "token": "muslim",
+            "weight": -1.913,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.455
+          },
+          {
+            "token": "religion",
+            "weight": -1.895,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.721
+          },
+          {
+            "token": "protesters",
+            "weight": -1.892,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 1.0
+          },
+          {
+            "token": "site",
+            "weight": -1.887,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 0.373
+          },
+          {
+            "token": "how",
+            "weight": -1.813,
+            "class": "nonRumor",
+            "topEvent": "ferguson",
+            "eventShare": 0.407
+          },
+          {
+            "token": "over",
+            "weight": -1.763,
+            "class": "nonRumor",
+            "topEvent": "sydneysiege",
+            "eventShare": 0.441
+          },
+          {
+            "token": "charlie",
+            "weight": -1.755,
+            "class": "nonRumor",
+            "topEvent": "charliehebdo",
+            "eventShare": 1.0
+          }
+        ]
+      }
+    },
+    "lexicalSimilarity": [
+      {
+        "event": "charliehebdo",
+        "similarity": 0.6318,
+        "textMinusReactions": 0.1683
+      },
+      {
+        "event": "ebola-essien",
+        "similarity": 0.1397,
+        "textMinusReactions": 0.058
+      },
+      {
+        "event": "ferguson",
+        "similarity": 0.5287,
+        "textMinusReactions": 0.0909
+      },
+      {
+        "event": "germanwings-crash",
+        "similarity": 0.4249,
+        "textMinusReactions": 0.2155
+      },
+      {
+        "event": "gurlitt",
+        "similarity": 0.2425,
+        "textMinusReactions": -0.0577
+      },
+      {
+        "event": "ottawashooting",
+        "similarity": 0.5064,
+        "textMinusReactions": 0.1583
+      },
+      {
+        "event": "prince-toronto",
+        "similarity": 0.2508,
+        "textMinusReactions": -0.2106
+      },
+      {
+        "event": "putinmissing",
+        "similarity": 0.3626,
+        "textMinusReactions": -0.0775
+      },
+      {
+        "event": "sydneysiege",
+        "similarity": 0.5734,
+        "textMinusReactions": 0.1
+      }
+    ],
+    "h3": {
+      "spearman": 0.633,
+      "pValue": 0.0671,
+      "n": 9
+    },
+    "styleFeatures": [
+      "uncertainty_markers",
+      "exclamations",
+      "has_question",
+      "caps_ratio",
+      "has_url",
+      "length_log",
+      "hashtags",
+      "mentions",
+      "has_number"
+    ]
+  }
+}
