@@ -23,12 +23,21 @@ export interface AnalysisResponse {
 }
 
 export interface HistoryItem {
+  /** Id запису історії / History entry id */
   id: string
   textPreview: string
   createdAt: string
+  /** Моделі, які запускав користувач, через кому / Models the user ran, comma-separated */
+  models: string
   topModel: string
   probability: number
   label: string
+}
+
+export interface User {
+  id: string
+  email: string
+  displayName: string
 }
 
 export interface PagedResult<T> {

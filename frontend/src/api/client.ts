@@ -1,20 +1,30 @@
 import type {
   AnalysisResponse, DatasetStats, DatasetThread, DatasetThreadShort, Experiments,
-  HistoryItem, ModelInfo, ModelName, PagedResult,
+  HistoryItem, ModelInfo, ModelName, PagedResult, User,
 } from './types'
 
-// У dev запити йдуть через проксі Vite, у Docker — через nginx
-// In dev requests go through the Vite proxy, in Docker — through nginx
+// У dev запити йдуть через проксі Vite, у Docker — через nginx (той самий origin, тож cookie входу надсилається сам)
+// In dev requests go through the Vite proxy, in Docker through nginx (same origin, so the auth cookie is sent automatically)
 const BASE = import.meta.env.VITE_API_URL ?? ''
+
+/** Помилка API з HTTP-кодом / API error with the HTTP status */
+export class ApiError extends Error {
+  status: number
+  constructor(message: string, status: number) {
+    super(message)
+    this.status = status
+  }
+}
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   // no-store: браузер не кешує відповіді API (інакше видно старі результати)
   // no-store: the browser does not cache API responses (otherwise stale results show)
-  const res = await fetch(`${BASE}${path}`, { cache: 'no-store', ...init })
+  const res = await fetch(`${BASE}${path}`, { cache: 'no-store', credentials: 'include', ...init })
   if (!res.ok) {
     // C# повертає ProblemDetails / C# returns ProblemDetails
     const problem = await res.json().catch(() => null)
-    throw new Error(problem?.detail ?? problem?.title ?? `HTTP ${res.status}`)
+    const firstValidation = problem?.errors ? Object.values(problem.errors as Record<string, string[]>)[0]?.[0] : null
+    throw new ApiError(problem?.detail ?? firstValidation ?? problem?.title ?? `HTTP ${res.status}`, res.status)
   }
   return res.status === 204 ? (undefined as T) : res.json()
 }
@@ -38,12 +48,32 @@ export const api = {
     return request<AnalysisResponse[]>(`/api/analysis/batch?model=${model}`, { method: 'POST', body: form })
   },
 
+  // Особиста історія (потрібен вхід) / Personal history (sign-in required)
   history: (page = 1, pageSize = 20) =>
-    request<PagedResult<HistoryItem>>(`/api/analysis/history?page=${page}&pageSize=${pageSize}`),
+    request<PagedResult<HistoryItem>>(`/api/history?page=${page}&pageSize=${pageSize}`),
 
-  getAnalysis: (id: string) => request<AnalysisResponse>(`/api/analysis/${id}`),
+  historyEntry: (id: string) => request<AnalysisResponse>(`/api/history/${id}`),
 
-  deleteAnalysis: (id: string) => request<void>(`/api/analysis/${id}`, { method: 'DELETE' }),
+  deleteHistoryEntry: (id: string) => request<void>(`/api/history/${id}`, { method: 'DELETE' }),
+
+  // Авторизація / Auth
+  register: (email: string, password: string, displayName?: string) =>
+    request<User>('/api/auth/register', json({ email, password, displayName: displayName || null })),
+
+  login: (email: string, password: string) =>
+    request<User>('/api/auth/login', json({ email, password })),
+
+  logout: () => request<void>('/api/auth/logout', { method: 'POST' }),
+
+  /** Поточний користувач або null, якщо не увійшов / Current user or null when signed out */
+  me: async (): Promise<User | null> => {
+    try {
+      return await request<User>('/api/auth/me')
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 401) return null
+      throw e
+    }
+  },
 
   models: () => request<ModelInfo[]>('/api/models'),
 

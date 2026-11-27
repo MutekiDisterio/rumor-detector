@@ -22,7 +22,7 @@ export function ConfusionMatrix({ title, matrix }: Props) {
             <tr key={i}>
               <th>{labels[i]}</th>
               {row.map((v, j) => (
-                <td key={j} style={{ background: `rgba(59,130,246,${(v / max) * 0.8})` }}>{v}</td>
+                <td key={j} style={{ background: `rgba(31,58,38,${(v / max) * 0.85})`, color: v / max > 0.5 ? '#eef3ef' : undefined }}>{v}</td>
               ))}
             </tr>
           ))}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- «Листкова» форма, як у кнопках / Leaf shape, like the buttons -->
+  <path d="M0 0 H46 A18 18 0 0 1 64 18 V64 H18 A18 18 0 0 1 0 46 Z" fill="#1f3a26"/>
+  <!-- Лупа / Magnifier -->
+  <circle cx="28" cy="28" r="13" fill="none" stroke="#eef3ef" stroke-width="5"/>
+  <line x1="37.5" y1="37.5" x2="49" y2="49" stroke="#eef3ef" stroke-width="6" stroke-linecap="round"/>
+  <!-- Шавлієвий акцент усередині лінзи / Sage accent inside the lens -->
+  <circle cx="28" cy="28" r="4.5" fill="#a8c3ad"/>
+</svg>

@@ -6,7 +6,8 @@ import type { ModelName } from '../api/types'
 import { ConfusionMatrix } from '../components/ConfusionMatrix'
 import { ErrorBox } from '../components/ErrorBox'
 
-const COLORS = ['#94a3b8', '#3b82f6', '#8b5cf6']
+// Палітра «Світла шавлія»: сірий, темно-зелений, шавлієвий / "Light sage" palette: gray, dark green, sage
+const COLORS = ['#b9c0b7', '#1f3a26', '#7fa487']
 const label = (name: string) => MODEL_LABELS[name as ModelName] ?? name
 
 // Підписи варіантів і ознак з train_reactions.py / Labels for train_reactions.py variants and features
