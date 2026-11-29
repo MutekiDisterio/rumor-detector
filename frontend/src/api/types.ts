@@ -99,6 +99,32 @@ export interface MetricRow {
   accuracy: number
 }
 
+/** Парний bootstrap різниці F1 (A − B) / Paired bootstrap of the F1 difference */
+export interface BootstrapTest {
+  a: string
+  b: string
+  diff: number
+  ciLow: number
+  ciHigh: number
+  p: number
+  significant: boolean
+  n: number
+  /** Те саме для pooled F1 (усі гілки разом) / Same for pooled F1 */
+  pooled?: Omit<BootstrapTest, 'a' | 'b' | 'pooled'>
+}
+
+/** Результат моделі за чесним протоколом (compare_models.py) / Model result under the honest protocol */
+export interface ComparisonModel {
+  name: string
+  step: number
+  title: string
+  meanF1: number
+  meanF1At05: number
+  pooled: Omit<MetricRow, 'name'>
+  perEvent: Record<string, number>
+  thresholds: Record<string, number>
+}
+
 export interface Experiments {
   evaluation: string
   models: MetricRow[]
@@ -145,5 +171,27 @@ export interface Experiments {
     }>
     lexicalSimilarity: { event: string; similarity: number; textMinusReactions: number }[]
     h3: { spearman: number; pValue: number; n: number } | null
+  }
+  /** Чесне порівняння: поріг і C на навчальних подіях, середнє по 7 подіях, bootstrap */
+  comparison?: {
+    protocol: { evaluation: string; testEvents: string[]; excludedTestEvents: string[]; metric: string; tuning: string; bootstrap: number }
+    models: ComparisonModel[]
+    bootstrap: BootstrapTest[]
+  }
+  /** Ранні реакції (train_early.py) / Early reactions */
+  early?: {
+    windows: Record<string, string>
+    windowStats: Record<string, { meanReplies: number; noReplyShare: number }>
+    features: string[]
+    variants: { name: string; meanF1: number; pooledF1: number; perEvent: Record<string, number>; vsText?: BootstrapTest }[]
+  }
+  /** Перевірка на українських постах з Telegram (eval_ukrainian.py) / Ukrainian Telegram check */
+  ukrainian?: {
+    size: number
+    rumourShare: number
+    source: string
+    training: string
+    models: (Omit<MetricRow, 'name'> & { name: string; threshold: number; ciLow: number; ciHigh: number; rumourShare: number })[]
+    bootstrap: BootstrapTest[]
   }
 }

@@ -68,33 +68,35 @@ public static class DbSeeder
     }
 
     /// <summary>
-    /// Метрики на відкладеній події charliehebdo (2079 гілок) з ml/research/scripts/eval_xlmr.py —
-    /// єдина оцінка, де всі три моделі порівнюються в однакових умовах.
-    /// Metrics on the held-out charliehebdo event (2079 threads) from ml/research/scripts/eval_xlmr.py —
-    /// the only evaluation where all three models are compared under the same conditions.
+    /// Метрики за чесним протоколом (ml/research/scripts/compare_models.py): leave-one-event-out на 7 подіях,
+    /// поріг і C підібрані лише на навчальних подіях. P/R/F1/Accuracy — pooled (усі тестові гілки разом);
+    /// середній F1 по подіях наведено в описі.
+    /// Metrics under the honest protocol (compare_models.py): leave-one-event-out on 7 events, threshold and C
+    /// tuned on training events only. P/R/F1/Accuracy are pooled; the per-event mean F1 is in the description.
     /// </summary>
     private static IEnumerable<MlModelInfo> ModelDefinitions =>
     [
         new()
         {
-            Name = "rules", DisplayName = "Базова лінія (правила)", Version = "1.0",
+            Name = "rules", DisplayName = "Базова лінія (правила)", Version = "1.1",
             Description = "Евристики без навчання: маркери непевності, знаки оклику, CAPS, питання, відсутність посилань. " +
-                          "Метрики — на відкладеній події charliehebdo.",
-            MetricsJson = """{"precision":0.718,"recall":0.586,"f1":0.597,"accuracy":0.798}"""
+                          "Середній F1 по 7 подіях — 0,577 (Dummy «завжди не чутка» — 0,366).",
+            MetricsJson = """{"precision":0.621,"recall":0.618,"f1":0.619,"accuracy":0.657}"""
         },
         new()
         {
-            Name = "tfidf_logreg", DisplayName = "TF-IDF + Logistic Regression", Version = "1.0",
+            Name = "tfidf_logreg", DisplayName = "TF-IDF + Logistic Regression", Version = "1.1",
             Description = "TF-IDF по словах і біграмах + логістична регресія з балансуванням класів. " +
-                          "Метрики — на відкладеній події charliehebdo.",
-            MetricsJson = """{"precision":0.751,"recall":0.783,"f1":0.764,"accuracy":0.827}"""
+                          "Середній F1 по 7 подіях — 0,652; значно краща за правила (bootstrap, 2000 повторів).",
+            MetricsJson = """{"precision":0.688,"recall":0.692,"f1":0.690,"accuracy":0.715}"""
         },
         new()
         {
-            Name = "xlmr", DisplayName = "XLM-RoBERTa", Version = "1.0",
-            Description = "Багатомовний трансформер xlm-roberta-base, дотренований у Colab на 8 подіях PHEME. " +
-                          "Метрики — на відкладеній події charliehebdo.",
-            MetricsJson = """{"precision":0.740,"recall":0.794,"f1":0.757,"accuracy":0.813}"""
+            Name = "xlmr", DisplayName = "XLM-RoBERTa", Version = "2.0",
+            Description = "Багатомовний трансформер xlm-roberta-base, дотренований у Colab. Оцінка — 7 окремих " +
+                          "навчань, тестова подія в навчанні не бере участі; на сайті — модель, навчена на всьому PHEME. " +
+                          "Середній F1 по 7 подіях — 0,660; pooled F1 значно вищий, ніж у TF-IDF (+0,042).",
+            MetricsJson = """{"precision":0.728,"recall":0.737,"f1":0.731,"accuracy":0.750}"""
         }
     ];
 

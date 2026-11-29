@@ -5,6 +5,7 @@ import { MODEL_LABELS } from '../api/models'
 import type { ModelName } from '../api/types'
 import { ConfusionMatrix } from '../components/ConfusionMatrix'
 import { ErrorBox } from '../components/ErrorBox'
+import { HonestEvaluation } from '../components/HonestEvaluation'
 
 // Палітра «Світла шавлія»: сірий, темно-зелений, шавлієвий / "Light sage" palette: gray, dark green, sage
 const COLORS = ['#b9c0b7', '#1f3a26', '#7fa487']
@@ -65,6 +66,10 @@ export function ResearchPage() {
     <section>
       <h1>Результати дослідження</h1>
       <p className="muted">Оцінка: <b>{data.evaluation}</b> — модель тестується на події, якої не бачила під час навчання.</p>
+
+      <HonestEvaluation data={data} />
+
+      {data.comparison && <h2>Попередні результати (поріг 0,5, без вкладеного підбору)</h2>}
 
       <div className="card">
         <h3>Метрики моделей (macro)</h3>

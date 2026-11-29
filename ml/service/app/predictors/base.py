@@ -6,6 +6,9 @@ from app.schemas import Prediction, TokenWeight
 
 class BasePredictor(ABC):
     name: str = "base"
+    # Поріг «чутка / не чутка». Моделі з підібраним порогом перевизначають його.
+    # Rumour / non-rumour threshold. Models with a tuned threshold override it.
+    threshold: float = 0.5
 
     @property
     def is_ready(self) -> bool:
@@ -21,6 +24,6 @@ class BasePredictor(ABC):
         return Prediction(
             model=self.name,
             probability=round(float(prob), 4),
-            label="Rumor" if prob >= 0.5 else "NonRumor",
+            label="Rumor" if prob >= self.threshold else "NonRumor",
             explanation=explanation,
         )

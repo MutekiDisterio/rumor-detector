@@ -1,10 +1,11 @@
 """
-XLM-RoBERTa, дотренована на PHEME (див. ml/research/scripts/train_xlmr.py, запуск у Colab).
-XLM-RoBERTa fine-tuned on PHEME (see ml/research/scripts/train_xlmr.py, run in Colab).
+XLM-RoBERTa, дотренована на PHEME (див. ml/research/scripts/train_xlmr_loeo.py, запуск у Colab).
+XLM-RoBERTa fine-tuned on PHEME (see ml/research/scripts/train_xlmr_loeo.py, run in Colab).
 
 torch/transformers імпортуються ліниво, щоб сервіс працював і без них.
 torch/transformers are imported lazily so the service works without them.
 """
+import json
 import logging
 from pathlib import Path
 
@@ -29,7 +30,12 @@ class XlmrPredictor(BasePredictor):
 
             self.tokenizer = AutoTokenizer.from_pretrained(model_dir)
             self.model = AutoModelForSequenceClassification.from_pretrained(model_dir).eval()
-            logger.info("XLM-R модель завантажена / XLM-R model loaded: %s", model_dir)
+            # Поріг, підібраний під час навчання (train_xlmr_loeo.py --final) / threshold tuned during training
+            thr_file = model_dir / "threshold.json"
+            if thr_file.exists():
+                self.threshold = float(json.loads(thr_file.read_text(encoding="utf-8"))["threshold"])
+            logger.info("XLM-R модель завантажена / XLM-R model loaded: %s (поріг / threshold %.2f)",
+                        model_dir, self.threshold)
         except ImportError:
             logger.warning("torch/transformers не встановлені / torch/transformers not installed")
 
