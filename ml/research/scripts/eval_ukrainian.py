@@ -20,7 +20,8 @@ Each model's threshold is tuned on PHEME, not on the Ukrainian data.
 If a model is unavailable it is skipped with a warning.
 
 Запуск / Run (з ml/research, venv ml/service):
-  python scripts/eval_ukrainian.py --labeled ../../data/ukrainian/posts_labeled.csv --json ../../data/pheme_threads.json
+  python scripts/eval_ukrainian.py --labeled ../../data/ukrainian/posts_to_label.xlsx --json ../../data/pheme_threads.json
+  (для .xlsx потрібен / .xlsx needs: pip install openpyxl)
 """
 import argparse
 import json
@@ -43,8 +44,13 @@ PAIRS = [("rules", "dummy"), ("tfidf", "dummy"), ("emb_lr", "dummy"), ("xlmr", "
 
 
 def load_labeled(path: Path) -> pd.DataFrame:
-    df = pd.read_csv(path, dtype={"id": str, "label": str}, encoding="utf-8-sig")
-    df["label"] = df["label"].fillna("").str.strip()
+    """Читає розмітку з .xlsx або .csv / Reads labels from .xlsx or .csv."""
+    if path.suffix.lower() == ".xlsx":
+        df = pd.read_excel(path, sheet_name=0, dtype=str)   # потрібен openpyxl / needs openpyxl
+        df.columns = [str(c).split(" ")[0] for c in df.columns]  # «label (1 — чутка…)» → «label»
+    else:
+        df = pd.read_csv(path, dtype={"id": str, "label": str}, encoding="utf-8-sig")
+    df["label"] = df["label"].fillna("").astype(str).str.strip().str.replace(r"\.0$", "", regex=True)
     skipped = (~df["label"].isin(["0", "1"])).sum()
     df = df[df["label"].isin(["0", "1"])].copy()
     df["label"] = df["label"].astype(int)

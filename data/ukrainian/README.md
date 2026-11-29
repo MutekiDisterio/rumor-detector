@@ -22,14 +22,29 @@ Telegram Desktop → канал → ⋮ → **Експорт історії ча
 
 ```
 cd ml/research
-python scripts/telegram_to_sheet.py --exports ../../data/telegram/*/result.json --per-channel 40 --out ../../data/ukrainian/posts_to_label.csv
+python scripts/telegram_to_sheet.py --exports <труха>/result.json <укрінформ>/result.json <рада>/result.json <дтек>/result.json --counts 130 50 30 30 --lang uk --since 2026-09-29 --out ../../data/ukrainian/posts_to_label.csv
 ```
 
-Скрипт відкине рекламу й дуже короткі пости, прибере дублікати, перемішає пости й відбере до 40 з кожного каналу. Відібрати варто трохи більше, ніж 200: частину ви пропустите під час розмітки.
+Що робить скрипт:
+- відкидає рекламу й дуже короткі пости, прибирає дублікати;
+- `--lang uk` залишає лише українські пости;
+- `--since` бере всі канали за один період;
+- автоматично вирізає підписи каналів («ТРУХА⚡️Україна | Надіслати новину», «Підпишись на Укрінформ…»), щоб вони не підказували мітку;
+- перемішує пости й відбирає з кожного каналу стільки, скільки задано в `--counts`.
+
+Відібрати варто трохи більше, ніж 200, бо частину постів ви пропустите під час розмітки.
+
+**Поточний набір** (`posts_to_label.xlsx`, 240 постів, 29.09–28.11.2026):
+- Труха⚡️Україна — 130;
+- Укрінформ — 50;
+- Верховна Рада — 30;
+- ДТЕК — 30.
+
+UaReview не взято: це сатиричні новини-пародії, а не чутки, до того ж здебільшого 2018–2021 років.
 
 ## 3. Розмітка
 
-Відкрийте `posts_to_label.csv` в Excel або Google Sheets. **Сховайте колонки `channel` і `forwarded_from`**, щоб назва каналу не підказувала мітку. Заповніть колонку `label`:
+Відкрийте `posts_to_label.xlsx`. Колонки `channel`, `forwarded_from` і `date` у ньому вже приховані, щоб назва каналу не підказувала мітку. Заповніть колонку `label` (там випадний список 0/1). Критерії є також на другому аркуші файлу:
 
 | мітка | коли ставити |
 |---|---|
@@ -42,7 +57,7 @@ python scripts/telegram_to_sheet.py --exports ../../data/telegram/*/result.json 
 - Не перевіряйте факти в інтернеті. Оцінюйте пост таким, яким його побачив би читач.
 - Якщо сумніваєтеся, поставте мітку і напишіть у `note` слово «сумнів». Ці пости потім можна окремо перевірити.
 
-Збережіть файл як `data/ukrainian/posts_labeled.csv` у CSV UTF-8.
+Просто збережіть `posts_to_label.xlsx`, перейменовувати чи конвертувати його не потрібно.
 
 **Бажано для курсової:** попросіть другу людину незалежно розмітити 50 тих самих постів і порахуйте згоду (Cohen's κ). Це покаже, що розмітка не суб'єктивна.
 
@@ -55,7 +70,8 @@ python scripts/telegram_to_sheet.py --exports ../../data/telegram/*/result.json 
 Потім запустіть:
 
 ```
-python scripts/eval_ukrainian.py --labeled ../../data/ukrainian/posts_labeled.csv --json ../../data/pheme_threads.json
+pip install openpyxl
+python scripts/eval_ukrainian.py --labeled ../../data/ukrainian/posts_to_label.xlsx --json ../../data/pheme_threads.json
 ```
 
 Скрипт виведе F1 кожної моделі з 95% довірчим інтервалом і bootstrap для пар, а результат запише в блок `ukrainian` у `experiments.json`.
