@@ -1357,5 +1357,571 @@
       "mentions",
       "has_number"
     ]
+  },
+  "early": {
+    "windows": {
+      "k10": "перші 10 відповідей / first 10 replies",
+      "t30": "перші 30 хвилин / first 30 minutes"
+    },
+    "windowStats": {
+      "k10": {
+        "meanReplies": 7.16,
+        "noReplyShare": 0.1054
+      },
+      "t30": {
+        "meanReplies": 7.39,
+        "noReplyShare": 0.1693
+      },
+      "all": {
+        "meanReplies": 15.28,
+        "noReplyShare": 0.1054
+      }
+    },
+    "features": [
+      "reply_count_log",
+      "question_share",
+      "doubt_share",
+      "deny_share",
+      "first_reply_min_log",
+      "window_span_min_log",
+      "author_followers_log",
+      "author_verified",
+      "source_has_url"
+    ],
+    "variants": [
+      {
+        "name": "text",
+        "meanF1": 0.6522,
+        "pooledF1": 0.6896,
+        "perEvent": {
+          "charliehebdo": 0.7095,
+          "ferguson": 0.5815,
+          "germanwings-crash": 0.7398,
+          "gurlitt": 0.6208,
+          "ottawashooting": 0.7135,
+          "putinmissing": 0.5018,
+          "sydneysiege": 0.6986
+        }
+      },
+      {
+        "name": "text+all_reactions",
+        "meanF1": 0.6467,
+        "pooledF1": 0.6833,
+        "perEvent": {
+          "charliehebdo": 0.6967,
+          "ferguson": 0.5807,
+          "germanwings-crash": 0.6886,
+          "gurlitt": 0.6189,
+          "ottawashooting": 0.7071,
+          "putinmissing": 0.5341,
+          "sydneysiege": 0.701
+        },
+        "vsText": {
+          "diff": -0.0055,
+          "ciLow": -0.0182,
+          "ciHigh": 0.0074,
+          "p": 0.398,
+          "significant": false,
+          "n": 2000
+        }
+      },
+      {
+        "name": "text+feats_k10",
+        "meanF1": 0.6578,
+        "pooledF1": 0.6966,
+        "perEvent": {
+          "charliehebdo": 0.7246,
+          "ferguson": 0.5793,
+          "germanwings-crash": 0.7055,
+          "gurlitt": 0.6694,
+          "ottawashooting": 0.693,
+          "putinmissing": 0.5127,
+          "sydneysiege": 0.7201
+        },
+        "vsText": {
+          "diff": 0.0056,
+          "ciLow": -0.0081,
+          "ciHigh": 0.0195,
+          "p": 0.421,
+          "significant": false,
+          "n": 2000
+        }
+      },
+      {
+        "name": "text+feats+replies_k10",
+        "meanF1": 0.6729,
+        "pooledF1": 0.7041,
+        "perEvent": {
+          "charliehebdo": 0.7326,
+          "ferguson": 0.596,
+          "germanwings-crash": 0.718,
+          "gurlitt": 0.6738,
+          "ottawashooting": 0.6964,
+          "putinmissing": 0.5938,
+          "sydneysiege": 0.7
+        },
+        "vsText": {
+          "diff": 0.0207,
+          "ciLow": 0.0033,
+          "ciHigh": 0.0386,
+          "p": 0.019,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "name": "text+feats_t30",
+        "meanF1": 0.6562,
+        "pooledF1": 0.6852,
+        "perEvent": {
+          "charliehebdo": 0.7064,
+          "ferguson": 0.5803,
+          "germanwings-crash": 0.7141,
+          "gurlitt": 0.676,
+          "ottawashooting": 0.7074,
+          "putinmissing": 0.5042,
+          "sydneysiege": 0.7053
+        },
+        "vsText": {
+          "diff": 0.004,
+          "ciLow": -0.0076,
+          "ciHigh": 0.0162,
+          "p": 0.494,
+          "significant": false,
+          "n": 2000
+        }
+      },
+      {
+        "name": "text+feats+replies_t30",
+        "meanF1": 0.6527,
+        "pooledF1": 0.6879,
+        "perEvent": {
+          "charliehebdo": 0.6946,
+          "ferguson": 0.587,
+          "germanwings-crash": 0.7313,
+          "gurlitt": 0.6486,
+          "ottawashooting": 0.7111,
+          "putinmissing": 0.4977,
+          "sydneysiege": 0.6987
+        },
+        "vsText": {
+          "diff": 0.0005,
+          "ciLow": -0.0107,
+          "ciHigh": 0.0123,
+          "p": 0.93,
+          "significant": false,
+          "n": 2000
+        }
+      }
+    ]
+  },
+  "comparison": {
+    "protocol": {
+      "evaluation": "leave-one-event-out",
+      "testEvents": [
+        "charliehebdo",
+        "ferguson",
+        "germanwings-crash",
+        "gurlitt",
+        "ottawashooting",
+        "putinmissing",
+        "sydneysiege"
+      ],
+      "excludedTestEvents": [
+        "ebola-essien",
+        "prince-toronto"
+      ],
+      "metric": "macro-F1 per event, averaged",
+      "tuning": "C і поріг — GroupKFold(4) лише на навчальних подіях; XLM-R — поріг на 15% навчальних гілок",
+      "bootstrap": 2000
+    },
+    "models": [
+      {
+        "name": "dummy",
+        "step": 0,
+        "title": "Dummy (завжди «не чутка»)",
+        "meanF1": 0.3657,
+        "meanF1At05": 0.3657,
+        "pooled": {
+          "precision": 0.3253,
+          "recall": 0.5,
+          "f1": 0.3941,
+          "accuracy": 0.6505
+        },
+        "perEvent": {
+          "charliehebdo": 0.4381,
+          "ferguson": 0.4291,
+          "germanwings-crash": 0.33,
+          "gurlitt": 0.3581,
+          "ottawashooting": 0.3206,
+          "putinmissing": 0.32,
+          "sydneysiege": 0.3641
+        },
+        "thresholds": {
+          "charliehebdo": 0.5,
+          "ferguson": 0.5,
+          "germanwings-crash": 0.5,
+          "gurlitt": 0.5,
+          "ottawashooting": 0.5,
+          "putinmissing": 0.5,
+          "sydneysiege": 0.5
+        }
+      },
+      {
+        "name": "rules",
+        "step": 0,
+        "title": "Правила (ручні ваги)",
+        "meanF1": 0.5772,
+        "meanF1At05": 0.5072,
+        "pooled": {
+          "precision": 0.6205,
+          "recall": 0.6179,
+          "f1": 0.619,
+          "accuracy": 0.6572
+        },
+        "perEvent": {
+          "charliehebdo": 0.6264,
+          "ferguson": 0.5657,
+          "germanwings-crash": 0.5517,
+          "gurlitt": 0.5272,
+          "ottawashooting": 0.5965,
+          "putinmissing": 0.5446,
+          "sydneysiege": 0.6285
+        },
+        "thresholds": {
+          "charliehebdo": 0.28,
+          "ferguson": 0.28,
+          "germanwings-crash": 0.28,
+          "gurlitt": 0.28,
+          "ottawashooting": 0.28,
+          "putinmissing": 0.28,
+          "sydneysiege": 0.28
+        }
+      },
+      {
+        "name": "style_lr",
+        "step": 1,
+        "title": "LR на 9 стильових ознаках",
+        "meanF1": 0.5723,
+        "meanF1At05": 0.5806,
+        "pooled": {
+          "precision": 0.6037,
+          "recall": 0.6001,
+          "f1": 0.6015,
+          "accuracy": 0.6436
+        },
+        "perEvent": {
+          "charliehebdo": 0.6077,
+          "ferguson": 0.5464,
+          "germanwings-crash": 0.6163,
+          "gurlitt": 0.4985,
+          "ottawashooting": 0.5361,
+          "putinmissing": 0.5874,
+          "sydneysiege": 0.6135
+        },
+        "thresholds": {
+          "charliehebdo": 0.49,
+          "ferguson": 0.49,
+          "germanwings-crash": 0.49,
+          "gurlitt": 0.51,
+          "ottawashooting": 0.53,
+          "putinmissing": 0.51,
+          "sydneysiege": 0.51
+        }
+      },
+      {
+        "name": "tfidf_lr",
+        "step": 1,
+        "title": "TF-IDF + LR",
+        "meanF1": 0.6522,
+        "meanF1At05": 0.6149,
+        "pooled": {
+          "precision": 0.6881,
+          "recall": 0.6915,
+          "f1": 0.6896,
+          "accuracy": 0.7151
+        },
+        "perEvent": {
+          "charliehebdo": 0.7095,
+          "ferguson": 0.5815,
+          "germanwings-crash": 0.7398,
+          "gurlitt": 0.6208,
+          "ottawashooting": 0.7135,
+          "putinmissing": 0.5018,
+          "sydneysiege": 0.6986
+        },
+        "thresholds": {
+          "charliehebdo": 0.37,
+          "ferguson": 0.44,
+          "germanwings-crash": 0.41,
+          "gurlitt": 0.45,
+          "ottawashooting": 0.44,
+          "putinmissing": 0.44,
+          "sydneysiege": 0.46
+        }
+      },
+      {
+        "name": "emb_lr",
+        "step": 2,
+        "title": "Ембедінги MiniLM + LR",
+        "meanF1": 0.6303,
+        "meanF1At05": 0.6485,
+        "pooled": {
+          "precision": 0.6954,
+          "recall": 0.706,
+          "f1": 0.6987,
+          "accuracy": 0.7179
+        },
+        "perEvent": {
+          "charliehebdo": 0.7059,
+          "ferguson": 0.6768,
+          "germanwings-crash": 0.6156,
+          "gurlitt": 0.3837,
+          "ottawashooting": 0.7314,
+          "putinmissing": 0.5973,
+          "sydneysiege": 0.7017
+        },
+        "thresholds": {
+          "charliehebdo": 0.48,
+          "ferguson": 0.46,
+          "germanwings-crash": 0.5,
+          "gurlitt": 0.57,
+          "ottawashooting": 0.61,
+          "putinmissing": 0.58,
+          "sydneysiege": 0.58
+        }
+      },
+      {
+        "name": "xlmr",
+        "step": 3,
+        "title": "XLM-RoBERTa base (дотренована)",
+        "meanF1": 0.6599,
+        "meanF1At05": 0.6531,
+        "pooled": {
+          "precision": 0.7275,
+          "recall": 0.7371,
+          "f1": 0.7312,
+          "accuracy": 0.7501
+        },
+        "perEvent": {
+          "charliehebdo": 0.7809,
+          "ferguson": 0.6562,
+          "germanwings-crash": 0.6048,
+          "gurlitt": 0.5248,
+          "ottawashooting": 0.7333,
+          "putinmissing": 0.5563,
+          "sydneysiege": 0.763
+        },
+        "thresholds": {
+          "charliehebdo": 0.76,
+          "ferguson": 0.5,
+          "germanwings-crash": 0.25,
+          "gurlitt": 0.55,
+          "ottawashooting": 0.28,
+          "putinmissing": 0.78,
+          "sydneysiege": 0.08
+        }
+      }
+    ],
+    "bootstrap": [
+      {
+        "a": "rules",
+        "b": "dummy",
+        "diff": 0.2115,
+        "ciLow": 0.1926,
+        "ciHigh": 0.2305,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.2248,
+          "ciLow": 0.2102,
+          "ciHigh": 0.2376,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "style_lr",
+        "b": "dummy",
+        "diff": 0.2066,
+        "ciLow": 0.1881,
+        "ciHigh": 0.2235,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.2073,
+          "ciLow": 0.194,
+          "ciHigh": 0.2209,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "tfidf_lr",
+        "b": "dummy",
+        "diff": 0.2865,
+        "ciLow": 0.2669,
+        "ciHigh": 0.3031,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.2955,
+          "ciLow": 0.2819,
+          "ciHigh": 0.3077,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "emb_lr",
+        "b": "dummy",
+        "diff": 0.2646,
+        "ciLow": 0.2485,
+        "ciHigh": 0.2799,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.3046,
+          "ciLow": 0.2908,
+          "ciHigh": 0.3172,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "xlmr",
+        "b": "dummy",
+        "diff": 0.2942,
+        "ciLow": 0.2744,
+        "ciHigh": 0.3138,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.337,
+          "ciLow": 0.3234,
+          "ciHigh": 0.3496,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "style_lr",
+        "b": "rules",
+        "diff": -0.005,
+        "ciLow": -0.0224,
+        "ciHigh": 0.0119,
+        "p": 0.552,
+        "significant": false,
+        "n": 2000,
+        "pooled": {
+          "diff": -0.0175,
+          "ciLow": -0.0307,
+          "ciHigh": -0.0043,
+          "p": 0.009,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "tfidf_lr",
+        "b": "rules",
+        "diff": 0.075,
+        "ciLow": 0.0537,
+        "ciHigh": 0.0959,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.0707,
+          "ciLow": 0.0553,
+          "ciHigh": 0.0865,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "tfidf_lr",
+        "b": "style_lr",
+        "diff": 0.0799,
+        "ciLow": 0.0587,
+        "ciHigh": 0.1002,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.0882,
+          "ciLow": 0.0733,
+          "ciHigh": 0.1031,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "emb_lr",
+        "b": "tfidf_lr",
+        "diff": -0.0219,
+        "ciLow": -0.0407,
+        "ciHigh": -0.0018,
+        "p": 0.037,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.0091,
+          "ciLow": -0.0038,
+          "ciHigh": 0.0223,
+          "p": 0.156,
+          "significant": false,
+          "n": 2000
+        }
+      },
+      {
+        "a": "xlmr",
+        "b": "tfidf_lr",
+        "diff": 0.0077,
+        "ciLow": -0.0135,
+        "ciHigh": 0.0289,
+        "p": 0.472,
+        "significant": false,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.0415,
+          "ciLow": 0.0288,
+          "ciHigh": 0.0539,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      {
+        "a": "xlmr",
+        "b": "emb_lr",
+        "diff": 0.0295,
+        "ciLow": 0.0099,
+        "ciHigh": 0.0485,
+        "p": 0.002,
+        "significant": true,
+        "n": 2000,
+        "pooled": {
+          "diff": 0.0324,
+          "ciLow": 0.0206,
+          "ciHigh": 0.044,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
+        }
+      }
+    ]
   }
 }

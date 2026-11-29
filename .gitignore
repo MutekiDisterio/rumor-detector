@@ -18,6 +18,9 @@ __pycache__/
 # Дані та моделі (великі файли) / Data and models (large files)
 data/*
 !data/README.md
+!data/ukrainian/
+data/ukrainian/*
+!data/ukrainian/README.md
 ml/models/*
 !ml/models/.gitkeep
 ml/research/results/figures/

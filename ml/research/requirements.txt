@@ -7,6 +7,9 @@ pydantic>=2.7
 matplotlib>=3.8
 seaborn>=0.13
 jupyter>=1.0
+scipy>=1.11
+# Ембедінги (train_embeddings.py, eval_ukrainian.py) / Embeddings
+sentence-transformers>=3.0
 # Для XLM-R (краще в Google Colab з GPU) / For XLM-R (better in Google Colab with GPU)
 # torch>=2.3
 # transformers>=4.44
