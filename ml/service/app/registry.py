@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 from app.predictors.base import BasePredictor
+from app.predictors.emb import EmbeddingPredictor
 from app.predictors.rules import RulesPredictor
 from app.predictors.tfidf import TfidfPredictor
 from app.predictors.xlmr import XlmrPredictor
@@ -15,6 +16,7 @@ class ModelRegistry:
         self._predictors: dict[str, BasePredictor] = {
             "rules": RulesPredictor(),
             "tfidf_logreg": TfidfPredictor(models_dir / "tfidf_logreg.joblib"),
+            "emb_lr": EmbeddingPredictor(models_dir / "emb_lr.joblib"),
             "xlmr": XlmrPredictor(models_dir / "xlmr"),
         }
 

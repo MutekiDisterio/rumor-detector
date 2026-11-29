@@ -15,7 +15,7 @@ namespace RumorDetection.Application.Services;
 public class AnalysisService(IMlServiceClient ml, IAnalysisRepository repo, IHistoryRepository history) : IAnalysisService
 {
     /// <summary>Моделі, які підтримує система / Models supported by the system</summary>
-    public static readonly string[] SupportedModels = ["rules", "tfidf_logreg", "xlmr"];
+    public static readonly string[] SupportedModels = ["rules", "tfidf_logreg", "emb_lr", "xlmr"];
 
     private const int MaxBatchSize = 100;
     internal static readonly JsonSerializerOptions JsonOpts = new(JsonSerializerDefaults.Web);
@@ -27,10 +27,16 @@ public class AnalysisService(IMlServiceClient ml, IAnalysisRepository repo, IHis
         return await RunAsync(text, [model], userId, ct);
     }
 
-    public Task<AnalysisResponseDto> CompareAsync(string text, Guid? userId = null, CancellationToken ct = default)
+    public async Task<AnalysisResponseDto> CompareAsync(string text, Guid? userId = null, CancellationToken ct = default)
     {
         ValidateText(text);
-        return RunAsync(text, SupportedModels, userId, ct);
+        // Лише моделі, які ML-сервіс справді завантажив: відсутня модель не ламає порівняння
+        // Only models the ML service actually loaded: a missing model does not break the comparison
+        var available = await ml.GetAvailableModelsAsync(ct);
+        var models = SupportedModels.Where(available.Contains).ToArray();
+        if (models.Length == 0)
+            throw new MlServiceUnavailableException("Жодна модель не доступна / No model is available");
+        return await RunAsync(text, models, userId, ct);
     }
 
     public async Task<IReadOnlyList<AnalysisResponseDto>> AnalyzeBatchAsync(

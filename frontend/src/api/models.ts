@@ -4,6 +4,7 @@ import type { ModelName } from './types'
 export const MODEL_LABELS: Record<ModelName, string> = {
   rules: 'Правила (базова лінія)',
   tfidf_logreg: 'TF-IDF + LogReg',
+  emb_lr: 'Ембедінги + LogReg',
   xlmr: 'XLM-RoBERTa',
 }
 

@@ -50,14 +50,15 @@ public class AnalysisServiceTests
     }
 
     [Fact]
-    public async Task Compare_CallsAllModels()
+    public async Task Compare_CallsAllAvailableModels()
     {
         var (service, ml, _) = Create();
+        var available = await ml.GetAvailableModelsAsync();
 
         var result = await service.CompareAsync(SampleText);
 
-        Assert.Equal(AnalysisService.SupportedModels.Length, result.Results.Count);
-        Assert.Equal(AnalysisService.SupportedModels.Length, ml.Calls);
+        Assert.Equal(available.Count, result.Results.Count);
+        Assert.Equal(available.Count, ml.Calls);
     }
 
     [Theory]
@@ -97,5 +98,18 @@ public class AnalysisServiceTests
         var entry = Assert.Single(history.Items);
         Assert.Equal(userId, entry.UserId);
         Assert.Equal("rules,tfidf_logreg,xlmr", entry.Models);
+    }
+
+    [Fact]
+    public async Task Compare_SkipsModelsTheMlServiceHasNotLoaded()
+    {
+        // FakeMlClient не має emb_lr — порівняння має пройти без нього
+        // FakeMlClient has no emb_lr — the comparison must succeed without it
+        var (service, _, _) = Create();
+
+        var result = await service.CompareAsync(SampleText);
+
+        Assert.DoesNotContain(result.Results, r => r.Model == "emb_lr");
+        Assert.Equal(3, result.Results.Count);
     }
 }

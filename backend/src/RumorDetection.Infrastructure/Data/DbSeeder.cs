@@ -92,6 +92,14 @@ public static class DbSeeder
         },
         new()
         {
+            Name = "emb_lr", DisplayName = "Ембедінги + Logistic Regression", Version = "1.0",
+            Description = "Готова багатомовна модель paraphrase-multilingual-MiniLM-L12-v2 перетворює текст на вектор " +
+                          "із 384 чисел, на векторах навчається логістична регресія; нейромережа не дотреновується. " +
+                          "Середній F1 по 7 подіях — 0,630; на українських постах — 0,514 (TF-IDF — 0,271).",
+            MetricsJson = """{"precision":0.695,"recall":0.706,"f1":0.699,"accuracy":0.718}"""
+        },
+        new()
+        {
             Name = "xlmr", DisplayName = "XLM-RoBERTa", Version = "2.0",
             Description = "Багатомовний трансформер xlm-roberta-base, дотренований у Colab. Оцінка — 7 окремих " +
                           "навчань, тестова подія в навчанні не бере участі; на сайті — модель, навчена на всьому PHEME. " +
