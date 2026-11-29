@@ -13,7 +13,7 @@ public class AnalysisResult
     public Guid AnalysisRequestId { get; set; }
     public AnalysisRequest? AnalysisRequest { get; set; }
 
-    /// <summary>Назва моделі: rules / tfidf_logreg / emb_lr / xlmr — Model name</summary>
+    /// <summary>Назва моделі: dummy / rules / tfidf_logreg / emb_lr / xlmr — Model name</summary>
     public string ModelName { get; set; } = string.Empty;
 
     /// <summary>Ймовірність, що це чутка (0..1) / Probability of being a rumor (0..1)</summary>

@@ -1,6 +1,6 @@
 // Типи відповідей C# API / C# API response types
 
-export type ModelName = 'rules' | 'tfidf_logreg' | 'emb_lr' | 'xlmr'
+export type ModelName = 'dummy' | 'rules' | 'tfidf_logreg' | 'emb_lr' | 'xlmr'
 
 export interface TokenWeight {
   token: string

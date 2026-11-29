@@ -28,6 +28,14 @@ def test_unknown_model_returns_400():
         assert r.status_code == 400
 
 
+def test_dummy_always_says_not_rumour():
+    with TestClient(app) as client:
+        for text in ("Кажуть, що ТЕРМІНОВО перекрили всі мости!!!", "Police confirmed the arrest https://bbc.com"):
+            r = client.post("/predict", json={"text": text, "model": "dummy"})
+            assert r.status_code == 200
+            assert r.json()["label"] == "NonRumor"
+
+
 def test_rules_news_with_link_is_less_suspicious():
     p = RulesPredictor()
     rumor, _ = p.predict_proba("Reportedly the gunmen are still inside!!! Unconfirmed")

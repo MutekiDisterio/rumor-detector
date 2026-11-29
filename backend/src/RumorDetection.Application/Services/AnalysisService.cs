@@ -15,7 +15,7 @@ namespace RumorDetection.Application.Services;
 public class AnalysisService(IMlServiceClient ml, IAnalysisRepository repo, IHistoryRepository history) : IAnalysisService
 {
     /// <summary>Моделі, які підтримує система / Models supported by the system</summary>
-    public static readonly string[] SupportedModels = ["rules", "tfidf_logreg", "emb_lr", "xlmr"];
+    public static readonly string[] SupportedModels = ["dummy", "rules", "tfidf_logreg", "emb_lr", "xlmr"];
 
     private const int MaxBatchSize = 100;
     internal static readonly JsonSerializerOptions JsonOpts = new(JsonSerializerDefaults.Web);
