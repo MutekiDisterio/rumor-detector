@@ -125,6 +125,8 @@ def main() -> None:
     ap.add_argument("--json", required=True, type=Path, help="pheme_threads.json — для навчання / for training")
     ap.add_argument("--results", type=Path, default=ek.RESULTS / "experiments.json")
     ap.add_argument("--n", type=int, default=2000)
+    ap.add_argument("--source", default="Telegram, розмітка за формалізованими критеріями / labeled by formal criteria",
+                    help="хто і як розмічав — пишеться в результати / who labeled and how — saved to results")
     args = ap.parse_args()
 
     uk = load_labeled(args.labeled)
@@ -178,7 +180,7 @@ def main() -> None:
 
     results = json.loads(args.results.read_text(encoding="utf-8")) if args.results.exists() else {}
     results["ukrainian"] = {"size": int(len(uk)), "rumourShare": round(float(y.mean()), 4),
-                            "source": "Telegram, ручна розмітка / manual labeling",
+                            "source": args.source,
                             "training": "лише PHEME (англ.) / PHEME only (English)",
                             "models": models, "bootstrap": tests}
     args.results.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")

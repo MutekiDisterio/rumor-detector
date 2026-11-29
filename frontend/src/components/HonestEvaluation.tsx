@@ -143,7 +143,7 @@ export function HonestEvaluation({ data }: { data: Experiments }) {
         <div className="card">
           <h3>Перевірка на українських постах з Telegram</h3>
           <p className="muted">
-            {uk.size} постів, розмічених вручну, чуток {Math.round(uk.rumourShare * 100)}%.
+            {uk.size} постів ({uk.source.split(' / ')[0]}), чуток {Math.round(uk.rumourShare * 100)}%.
             Моделі навчені лише на англійському PHEME, поріг підібрано на PHEME.
           </p>
           <table className="table">
