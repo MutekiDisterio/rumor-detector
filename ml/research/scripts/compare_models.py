@@ -17,6 +17,7 @@ import argparse
 import json
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 import evalkit as ek
@@ -39,6 +40,13 @@ PAIRS = [
 ]
 
 
+def mean_auc(pred: pd.DataFrame) -> float:
+    """ROC-AUC, середнє по подіях (не залежить від порогу) / ROC-AUC averaged over events (threshold-free)."""
+    from sklearn.metrics import roc_auc_score
+    return round(float(np.mean([roc_auc_score(g["label"], g["prob"]) if g["prob"].nunique() > 1 else 0.5
+                                for _, g in pred.groupby("event")])), 4)
+
+
 def load_pred(name: str) -> pd.DataFrame | None:
     path = ek.PRED_DIR / f"{name}.csv"
     return pd.read_csv(path, dtype={"id": str}) if path.exists() else None
@@ -54,14 +62,25 @@ def main() -> None:
     missing = [name for name, *_ in LADDER if name not in preds]
 
     models = []
-    print(f"{'модель / model':<18}{'сх.':>4}{'mean F1':>9}{'@0.5':>8}{'pooled':>8}{'P':>7}{'R':>7}")
+    print(f"{'модель / model':<18}{'сх.':>4}{'mean F1':>9}{'± std':>8}{'AUC':>7}{'@0.5':>8}{'pooled':>8}")
     for name, step, title in LADDER:
         if name not in preds:
             continue
         s = ek.summarize(preds[name])
+        per = list(s["perEvent"].values())
+        s["stdEvents"] = round(float(np.std(per)), 4)
+        s["meanAuc"] = mean_auc(preds[name])
+        # Розкид за seed-ами (XLM-R з Colab: xlmr_seed1.csv, xlmr_seed2.csv) / spread over seeds
+        seeds = [preds[name]] + [load_pred(f"{name}_seed{k}") for k in (1, 2)]
+        seeds = [x for x in seeds if x is not None]
+        if len(seeds) > 1:
+            vals = [ek.summarize(x)["meanF1"] for x in seeds]
+            s["seeds"] = {"n": len(vals), "meanF1": round(float(np.mean(vals)), 4),
+                          "std": round(float(np.std(vals, ddof=1)), 4), "values": vals}
         models.append({"name": name, "step": step, "title": title, **s})
-        print(f"{name:<18}{step:>4}{s['meanF1']:>9.3f}{s['meanF1At05']:>8.3f}{s['pooled']['f1']:>8.3f}"
-              f"{s['pooled']['precision']:>7.3f}{s['pooled']['recall']:>7.3f}")
+        extra = f"  seeds {s['seeds']['meanF1']:.3f} ± {s['seeds']['std']:.3f} (n={s['seeds']['n']})" if "seeds" in s else ""
+        print(f"{name:<18}{step:>4}{s['meanF1']:>9.3f}{s['stdEvents']:>8.3f}{s['meanAuc']:>7.3f}"
+              f"{s['meanF1At05']:>8.3f}{s['pooled']['f1']:>8.3f}{extra}")
     if missing:
         print(f"Ще немає прогнозів / No predictions yet: {', '.join(missing)}")
 

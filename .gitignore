@@ -23,7 +23,8 @@ data/ukrainian/*
 !data/ukrainian/README.md
 ml/models/*
 !ml/models/.gitkeep
-ml/research/results/figures/
+ml/research/results/figures/*
+!ml/research/results/figures/calibration_xlmr.png
 
 # IDE
 .idea/

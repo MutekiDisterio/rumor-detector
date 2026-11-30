@@ -224,3 +224,16 @@ def paired_bootstrap(a: pd.DataFrame, b: pd.DataFrame, n: int = 2000, seed: int 
     p = 2 * min(np.mean(diffs <= 0), np.mean(diffs >= 0))
     return {"diff": round(float(observed), 4), "ciLow": round(float(lo), 4), "ciHigh": round(float(hi), 4),
             "p": round(float(min(p, 1.0)), 4), "significant": bool(lo > 0 or hi < 0), "n": n}
+
+
+def holm(pvalues: dict[str, float]) -> dict[str, float]:
+    """
+    Поправка Holm–Bonferroni на множинні порівняння: повертає скориговані p.
+    Holm–Bonferroni correction for multiple comparisons: returns adjusted p-values.
+    """
+    items = sorted(pvalues.items(), key=lambda kv: kv[1])
+    m, running, out = len(items), 0.0, {}
+    for i, (name, p) in enumerate(items):
+        running = max(running, min(1.0, (m - i) * p))
+        out[name] = round(running, 4)
+    return out

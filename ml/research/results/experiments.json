@@ -1388,56 +1388,60 @@
       "author_verified",
       "source_has_url"
     ],
-    "variants": [
-      {
-        "name": "text",
-        "meanF1": 0.6522,
-        "pooledF1": 0.6896,
-        "perEvent": {
-          "charliehebdo": 0.7095,
-          "ferguson": 0.5815,
-          "germanwings-crash": 0.7398,
-          "gurlitt": 0.6208,
-          "ottawashooting": 0.7135,
-          "putinmissing": 0.5018,
-          "sydneysiege": 0.6986
-        }
+    "primary": {
+      "name": "text+replies_k10",
+      "meanF1": 0.6772,
+      "textF1": 0.6522,
+      "vsText": {
+        "diff": 0.025,
+        "ciLow": 0.0082,
+        "ciHigh": 0.0415,
+        "p": 0.005,
+        "significant": true,
+        "n": 2000
       },
-      {
-        "name": "text+all_reactions",
-        "meanF1": 0.6467,
-        "pooledF1": 0.6833,
-        "perEvent": {
-          "charliehebdo": 0.6967,
-          "ferguson": 0.5807,
-          "germanwings-crash": 0.6886,
-          "gurlitt": 0.6189,
-          "ottawashooting": 0.7071,
-          "putinmissing": 0.5341,
-          "sydneysiege": 0.701
+      "perEvent": {
+        "charliehebdo": {
+          "text": 0.7095,
+          "withReplies": 0.7092,
+          "diff": -0.0003
         },
-        "vsText": {
-          "diff": -0.0055,
-          "ciLow": -0.0182,
-          "ciHigh": 0.0074,
-          "p": 0.398,
-          "significant": false,
-          "n": 2000
+        "ferguson": {
+          "text": 0.5815,
+          "withReplies": 0.5957,
+          "diff": 0.0142
+        },
+        "germanwings-crash": {
+          "text": 0.7398,
+          "withReplies": 0.7562,
+          "diff": 0.0164
+        },
+        "gurlitt": {
+          "text": 0.6208,
+          "withReplies": 0.6449,
+          "diff": 0.0241
+        },
+        "ottawashooting": {
+          "text": 0.7135,
+          "withReplies": 0.7213,
+          "diff": 0.0078
+        },
+        "putinmissing": {
+          "text": 0.5018,
+          "withReplies": 0.5875,
+          "diff": 0.0857
+        },
+        "sydneysiege": {
+          "text": 0.6986,
+          "withReplies": 0.7256,
+          "diff": 0.027
         }
-      },
+      }
+    },
+    "sensitivity": [
       {
         "name": "text+feats_k10",
         "meanF1": 0.6578,
-        "pooledF1": 0.6966,
-        "perEvent": {
-          "charliehebdo": 0.7246,
-          "ferguson": 0.5793,
-          "germanwings-crash": 0.7055,
-          "gurlitt": 0.6694,
-          "ottawashooting": 0.693,
-          "putinmissing": 0.5127,
-          "sydneysiege": 0.7201
-        },
         "vsText": {
           "diff": 0.0056,
           "ciLow": -0.0081,
@@ -1445,21 +1449,13 @@
           "p": 0.421,
           "significant": false,
           "n": 2000
-        }
+        },
+        "pHolm": 1.0,
+        "significantHolm": false
       },
       {
         "name": "text+feats+replies_k10",
         "meanF1": 0.6729,
-        "pooledF1": 0.7041,
-        "perEvent": {
-          "charliehebdo": 0.7326,
-          "ferguson": 0.596,
-          "germanwings-crash": 0.718,
-          "gurlitt": 0.6738,
-          "ottawashooting": 0.6964,
-          "putinmissing": 0.5938,
-          "sydneysiege": 0.7
-        },
         "vsText": {
           "diff": 0.0207,
           "ciLow": 0.0033,
@@ -1467,21 +1463,13 @@
           "p": 0.019,
           "significant": true,
           "n": 2000
-        }
+        },
+        "pHolm": 0.076,
+        "significantHolm": false
       },
       {
         "name": "text+feats_t30",
         "meanF1": 0.6562,
-        "pooledF1": 0.6852,
-        "perEvent": {
-          "charliehebdo": 0.7064,
-          "ferguson": 0.5803,
-          "germanwings-crash": 0.7141,
-          "gurlitt": 0.676,
-          "ottawashooting": 0.7074,
-          "putinmissing": 0.5042,
-          "sydneysiege": 0.7053
-        },
         "vsText": {
           "diff": 0.004,
           "ciLow": -0.0076,
@@ -1489,21 +1477,13 @@
           "p": 0.494,
           "significant": false,
           "n": 2000
-        }
+        },
+        "pHolm": 1.0,
+        "significantHolm": false
       },
       {
         "name": "text+feats+replies_t30",
         "meanF1": 0.6527,
-        "pooledF1": 0.6879,
-        "perEvent": {
-          "charliehebdo": 0.6946,
-          "ferguson": 0.587,
-          "germanwings-crash": 0.7313,
-          "gurlitt": 0.6486,
-          "ottawashooting": 0.7111,
-          "putinmissing": 0.4977,
-          "sydneysiege": 0.6987
-        },
         "vsText": {
           "diff": 0.0005,
           "ciLow": -0.0107,
@@ -1511,9 +1491,86 @@
           "p": 0.93,
           "significant": false,
           "n": 2000
+        },
+        "pHolm": 1.0,
+        "significantHolm": false
+      }
+    ],
+    "reference": {
+      "name": "text+all_reactions",
+      "meanF1": 0.6467,
+      "vsText": {
+        "diff": -0.0055,
+        "ciLow": -0.0182,
+        "ciHigh": 0.0074,
+        "p": 0.398,
+        "significant": false,
+        "n": 2000
+      }
+    },
+    "curve": [
+      {
+        "n": 3,
+        "meanF1": 0.6675,
+        "diff": 0.0153,
+        "ciLow": 0.0024,
+        "ciHigh": 0.0288,
+        "p": 0.021,
+        "significant": true
+      },
+      {
+        "n": 5,
+        "meanF1": 0.6737,
+        "diff": 0.0214,
+        "ciLow": 0.0063,
+        "ciHigh": 0.0365,
+        "p": 0.004,
+        "significant": true
+      },
+      {
+        "n": 10,
+        "meanF1": 0.6772,
+        "diff": 0.025,
+        "ciLow": 0.0082,
+        "ciHigh": 0.0415,
+        "p": 0.005,
+        "significant": true
+      },
+      {
+        "n": 20,
+        "meanF1": 0.6726,
+        "diff": 0.0204,
+        "ciLow": 0.0037,
+        "ciHigh": 0.0374,
+        "p": 0.015,
+        "significant": true
+      }
+    ],
+    "noReply": {
+      "noReplyFlag": {
+        "meanF1": 0.6762,
+        "vsText": {
+          "diff": 0.024,
+          "ciLow": 0.0073,
+          "ciHigh": 0.0406,
+          "p": 0.004,
+          "significant": true,
+          "n": 2000
+        }
+      },
+      "threadsWithReplies": {
+        "share": 0.9064,
+        "vsText": {
+          "diff": 0.0241,
+          "ciLow": 0.0122,
+          "ciHigh": 0.0371,
+          "p": 0.0,
+          "significant": true,
+          "n": 2000
         }
       }
-    ]
+    },
+    "xlmrReplies": null
   },
   "comparison": {
     "protocol": {
@@ -1565,7 +1622,9 @@
           "ottawashooting": 0.5,
           "putinmissing": 0.5,
           "sydneysiege": 0.5
-        }
+        },
+        "stdEvents": 0.0459,
+        "meanAuc": 0.5
       },
       {
         "name": "rules",
@@ -1596,7 +1655,9 @@
           "ottawashooting": 0.28,
           "putinmissing": 0.28,
           "sydneysiege": 0.28
-        }
+        },
+        "stdEvents": 0.0374,
+        "meanAuc": 0.599
       },
       {
         "name": "style_lr",
@@ -1627,7 +1688,9 @@
           "ottawashooting": 0.53,
           "putinmissing": 0.51,
           "sydneysiege": 0.51
-        }
+        },
+        "stdEvents": 0.0423,
+        "meanAuc": 0.6266
       },
       {
         "name": "tfidf_lr",
@@ -1658,7 +1721,9 @@
           "ottawashooting": 0.44,
           "putinmissing": 0.44,
           "sydneysiege": 0.46
-        }
+        },
+        "stdEvents": 0.0806,
+        "meanAuc": 0.7492
       },
       {
         "name": "emb_lr",
@@ -1689,7 +1754,9 @@
           "ottawashooting": 0.61,
           "putinmissing": 0.58,
           "sydneysiege": 0.58
-        }
+        },
+        "stdEvents": 0.1104,
+        "meanAuc": 0.7426
       },
       {
         "name": "xlmr",
@@ -1720,7 +1787,9 @@
           "ottawashooting": 0.28,
           "putinmissing": 0.78,
           "sydneysiege": 0.08
-        }
+        },
+        "stdEvents": 0.0946,
+        "meanAuc": 0.7499
       }
     ],
     "bootstrap": [
@@ -2077,6 +2146,871 @@
         "significant": true,
         "n": 2000
       }
+    ]
+  },
+  "calibration": {
+    "method": "temperature scaling; T для кожної події — на інших 6 подіях / T per event fitted on the other 6",
+    "temperatureFinal": 2.747,
+    "temperaturePerEvent": {
+      "charliehebdo": 3.384,
+      "ferguson": 2.686,
+      "germanwings-crash": 2.745,
+      "gurlitt": 2.695,
+      "ottawashooting": 2.617,
+      "putinmissing": 2.665,
+      "sydneysiege": 2.674
+    },
+    "brierBefore": 0.2148,
+    "brierAfter": 0.182,
+    "eceBefore": 0.1815,
+    "eceAfter": 0.0559,
+    "shareAbove95Before": 0.6086,
+    "shareAbove95After": 0.0,
+    "perEvent": {
+      "charliehebdo": {
+        "brierBefore": 0.1502,
+        "brierAfter": 0.1411
+      },
+      "ferguson": {
+        "brierBefore": 0.242,
+        "brierAfter": 0.2003
+      },
+      "germanwings-crash": {
+        "brierBefore": 0.2491,
+        "brierAfter": 0.2084
+      },
+      "gurlitt": {
+        "brierBefore": 0.3978,
+        "brierAfter": 0.2958
+      },
+      "ottawashooting": {
+        "brierBefore": 0.2438,
+        "brierAfter": 0.2022
+      },
+      "putinmissing": {
+        "brierBefore": 0.33,
+        "brierAfter": 0.2594
+      },
+      "sydneysiege": {
+        "brierBefore": 0.2218,
+        "brierAfter": 0.182
+      }
+    },
+    "reliabilityBefore": [
+      {
+        "bin": "0.0–0.1",
+        "meanPred": 0.02,
+        "fracRumour": 0.1526,
+        "n": 3138
+      },
+      {
+        "bin": "0.1–0.2",
+        "meanPred": 0.1416,
+        "fracRumour": 0.3585,
+        "n": 265
+      },
+      {
+        "bin": "0.2–0.3",
+        "meanPred": 0.2485,
+        "fracRumour": 0.3536,
+        "n": 181
+      },
+      {
+        "bin": "0.3–0.4",
+        "meanPred": 0.3511,
+        "fracRumour": 0.3902,
+        "n": 164
+      },
+      {
+        "bin": "0.4–0.5",
+        "meanPred": 0.4491,
+        "fracRumour": 0.374,
+        "n": 131
+      },
+      {
+        "bin": "0.5–0.6",
+        "meanPred": 0.5511,
+        "fracRumour": 0.3719,
+        "n": 121
+      },
+      {
+        "bin": "0.6–0.7",
+        "meanPred": 0.6518,
+        "fracRumour": 0.4267,
+        "n": 150
+      },
+      {
+        "bin": "0.7–0.8",
+        "meanPred": 0.7533,
+        "fracRumour": 0.4745,
+        "n": 196
+      },
+      {
+        "bin": "0.8–0.9",
+        "meanPred": 0.8571,
+        "fracRumour": 0.5537,
+        "n": 419
+      },
+      {
+        "bin": "0.9–1.0",
+        "meanPred": 0.9549,
+        "fracRumour": 0.6893,
+        "n": 1413
+      }
+    ],
+    "reliabilityAfter": [
+      {
+        "bin": "0.0–0.1",
+        "meanPred": 0.0978,
+        "fracRumour": 0.0,
+        "n": 9
+      },
+      {
+        "bin": "0.1–0.2",
+        "meanPred": 0.1583,
+        "fracRumour": 0.1577,
+        "n": 1763
+      },
+      {
+        "bin": "0.2–0.3",
+        "meanPred": 0.2344,
+        "fracRumour": 0.1496,
+        "n": 1257
+      },
+      {
+        "bin": "0.3–0.4",
+        "meanPred": 0.3459,
+        "fracRumour": 0.2993,
+        "n": 451
+      },
+      {
+        "bin": "0.4–0.5",
+        "meanPred": 0.4491,
+        "fracRumour": 0.3759,
+        "n": 399
+      },
+      {
+        "bin": "0.5–0.6",
+        "meanPred": 0.5528,
+        "fracRumour": 0.4073,
+        "n": 383
+      },
+      {
+        "bin": "0.6–0.7",
+        "meanPred": 0.6562,
+        "fracRumour": 0.5318,
+        "n": 645
+      },
+      {
+        "bin": "0.7–0.8",
+        "meanPred": 0.745,
+        "fracRumour": 0.7074,
+        "n": 1104
+      },
+      {
+        "bin": "0.8–0.9",
+        "meanPred": 0.8231,
+        "fracRumour": 0.7665,
+        "n": 167
+      }
+    ],
+    "serviceThreshold": {
+      "raw": 0.62,
+      "calibrated": 0.5444
+    }
+  },
+  "hypotheses": {
+    "H1": {
+      "dedup": {
+        "total": 6425,
+        "retweets": 49,
+        "exactDuplicates": 17,
+        "nearDuplicates": 157,
+        "kept": 6202,
+        "crossEventNear": 0
+      },
+      "randomPooledF1": 0.845,
+      "loeoPooledF1": 0.685,
+      "gapPooled": {
+        "diff": 0.1599,
+        "ciLow": 0.1473,
+        "ciHigh": 0.1727,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000
+      },
+      "randomMeanF1": 0.8231,
+      "loeoMeanF1": 0.6539,
+      "gapMean": {
+        "diff": 0.1692,
+        "ciLow": 0.1497,
+        "ciHigh": 0.1911,
+        "p": 0.0,
+        "significant": true,
+        "n": 2000
+      },
+      "confirmed": true
+    },
+    "H2": {
+      "meanF1": {
+        "tfidf_lr": 0.6522,
+        "xlmr": 0.6599,
+        "stacking": 0.6737
+      },
+      "stackVsBest": {
+        "best": "xlmr",
+        "diff": 0.0138,
+        "ciLow": 0.0001,
+        "ciHigh": 0.0263,
+        "p": 0.047,
+        "significant": true,
+        "n": 2000
+      },
+      "stackVsBestPooled": {
+        "diff": -0.0135,
+        "ciLow": -0.0218,
+        "ciHigh": -0.0052,
+        "p": 0.001,
+        "significant": true,
+        "n": 2000
+      },
+      "mcnemar": {
+        "onlyA": 560,
+        "onlyB": 776,
+        "disagree": 1336,
+        "p": 0.0
+      },
+      "kappa": 0.5387,
+      "confirmed": false
+    }
+  },
+  "finalModel": {
+    "table": [
+      {
+        "name": "dummy",
+        "enMeanF1": 0.3657,
+        "enStd": 0.0459,
+        "ukF1": 0.424,
+        "ukCi": [
+          0.4033,
+          0.4419
+        ],
+        "msPerPost": null,
+        "sizeMb": null,
+        "explainability": "немає (текст не читається)"
+      },
+      {
+        "name": "rules",
+        "enMeanF1": 0.5772,
+        "enStd": 0.0374,
+        "ukF1": 0.3899,
+        "ukCi": [
+          0.3283,
+          0.4519
+        ],
+        "msPerPost": null,
+        "sizeMb": null,
+        "explainability": "повна: видно спрацьовані правила"
+      },
+      {
+        "name": "tfidf_lr",
+        "enMeanF1": 0.6522,
+        "enStd": 0.0806,
+        "ukF1": 0.2705,
+        "ukCi": [
+          0.2096,
+          0.3287
+        ],
+        "msPerPost": null,
+        "sizeMb": null,
+        "explainability": "внесок кожного слова"
+      },
+      {
+        "name": "emb_lr",
+        "enMeanF1": 0.6303,
+        "enStd": 0.1104,
+        "ukF1": 0.5136,
+        "ukCi": [
+          0.4449,
+          0.5815
+        ],
+        "msPerPost": null,
+        "sizeMb": null,
+        "explainability": "немає (вектор не прив'язаний до слів)"
+      },
+      {
+        "name": "xlmr",
+        "enMeanF1": 0.6599,
+        "enStd": 0.0946,
+        "ukF1": 0.642,
+        "ukCi": [
+          0.5738,
+          0.7116
+        ],
+        "msPerPost": null,
+        "sizeMb": null,
+        "explainability": "через сурогат TF-IDF (вірність 79%)"
+      }
+    ],
+    "topWords": {
+      "C": 0.5,
+      "rumour": [
+        {
+          "token": "prince",
+          "weight": 3.455
+        },
+        {
+          "token": "breaking",
+          "weight": 2.977
+        },
+        {
+          "token": "toronto",
+          "weight": 2.591
+        },
+        {
+          "token": "banksy",
+          "weight": 2.506
+        },
+        {
+          "token": "reports",
+          "weight": 2.411
+        },
+        {
+          "token": "soldier",
+          "weight": 2.409
+        },
+        {
+          "token": "hostage",
+          "weight": 2.276
+        },
+        {
+          "token": "hostages",
+          "weight": 2.224
+        },
+        {
+          "token": "robbery",
+          "weight": 2.194
+        },
+        {
+          "token": "dead",
+          "weight": 2.109
+        },
+        {
+          "token": "shot",
+          "weight": 2.006
+        },
+        {
+          "token": "cafe",
+          "weight": 1.913
+        },
+        {
+          "token": "was",
+          "weight": 1.881
+        },
+        {
+          "token": "coup",
+          "weight": 1.726
+        },
+        {
+          "token": "suspect",
+          "weight": 1.686
+        },
+        {
+          "token": "gunmen",
+          "weight": 1.628
+        },
+        {
+          "token": "gunman",
+          "weight": 1.604
+        },
+        {
+          "token": "pilot",
+          "weight": 1.585
+        },
+        {
+          "token": "hall",
+          "weight": 1.57
+        },
+        {
+          "token": "massey",
+          "weight": 1.513
+        }
+      ],
+      "nonRumour": [
+        {
+          "token": "charliehebdo",
+          "weight": -3.14
+        },
+        {
+          "token": "jesuischarlie",
+          "weight": -2.385
+        },
+        {
+          "token": "ferguson",
+          "weight": -2.175
+        },
+        {
+          "token": "ferguson http",
+          "weight": -1.677
+        },
+        {
+          "token": "the",
+          "weight": -1.657
+        },
+        {
+          "token": "you",
+          "weight": -1.559
+        },
+        {
+          "token": "illridewithyou",
+          "weight": -1.558
+        },
+        {
+          "token": "we",
+          "weight": -1.543
+        },
+        {
+          "token": "in ferguson",
+          "weight": -1.504
+        },
+        {
+          "token": "my",
+          "weight": -1.44
+        },
+        {
+          "token": "muslims",
+          "weight": -1.42
+        },
+        {
+          "token": "charliehebdo http",
+          "weight": -1.3
+        },
+        {
+          "token": "charlie",
+          "weight": -1.281
+        },
+        {
+          "token": "solidarity",
+          "weight": -1.167
+        },
+        {
+          "token": "hebdo",
+          "weight": -1.146
+        },
+        {
+          "token": "all",
+          "weight": -1.137
+        },
+        {
+          "token": "our",
+          "weight": -1.133
+        },
+        {
+          "token": "charlie hebdo",
+          "weight": -1.123
+        },
+        {
+          "token": "cartoons",
+          "weight": -1.12
+        },
+        {
+          "token": "thoughts",
+          "weight": -1.075
+        }
+      ]
+    },
+    "surrogate": {
+      "fidelity": 0.7904,
+      "fidelityPerEvent": {
+        "charliehebdo": 0.8769,
+        "ferguson": 0.7218,
+        "germanwings-crash": 0.5053,
+        "gurlitt": 0.6087,
+        "ottawashooting": 0.8045,
+        "putinmissing": 0.7227,
+        "sydneysiege": 0.8403
+      },
+      "n": 6178,
+      "usableAsExplanation": false,
+      "rumour": [
+        {
+          "token": "breaking",
+          "weight": 4.945
+        },
+        {
+          "token": "reports",
+          "weight": 3.961
+        },
+        {
+          "token": "was",
+          "weight": 3.781
+        },
+        {
+          "token": "gunman",
+          "weight": 3.702
+        },
+        {
+          "token": "hostages",
+          "weight": 3.577
+        },
+        {
+          "token": "germanwings",
+          "weight": 3.475
+        },
+        {
+          "token": "dead",
+          "weight": 3.474
+        },
+        {
+          "token": "suspects",
+          "weight": 3.238
+        },
+        {
+          "token": "update",
+          "weight": 2.904
+        },
+        {
+          "token": "hostage",
+          "weight": 2.846
+        },
+        {
+          "token": "mikebrown",
+          "weight": 2.771
+        },
+        {
+          "token": "shot",
+          "weight": 2.766
+        },
+        {
+          "token": "plane",
+          "weight": 2.752
+        },
+        {
+          "token": "gunmen",
+          "weight": 2.704
+        },
+        {
+          "token": "killed",
+          "weight": 2.679
+        },
+        {
+          "token": "officer",
+          "weight": 2.555
+        },
+        {
+          "token": "man",
+          "weight": 2.553
+        },
+        {
+          "token": "suspect",
+          "weight": 2.478
+        },
+        {
+          "token": "two",
+          "weight": 2.458
+        },
+        {
+          "token": "confirmed",
+          "weight": 2.42
+        }
+      ],
+      "nonRumour": [
+        {
+          "token": "charliehebdo",
+          "weight": -3.778
+        },
+        {
+          "token": "jesuischarlie",
+          "weight": -3.433
+        },
+        {
+          "token": "the",
+          "weight": -2.941
+        },
+        {
+          "token": "you",
+          "weight": -2.592
+        },
+        {
+          "token": "all",
+          "weight": -2.091
+        },
+        {
+          "token": "we",
+          "weight": -2.038
+        },
+        {
+          "token": "don",
+          "weight": -1.909
+        },
+        {
+          "token": "and",
+          "weight": -1.896
+        },
+        {
+          "token": "illridewithyou",
+          "weight": -1.855
+        },
+        {
+          "token": "muslims",
+          "weight": -1.792
+        },
+        {
+          "token": "our",
+          "weight": -1.76
+        },
+        {
+          "token": "everyone",
+          "weight": -1.76
+        },
+        {
+          "token": "to",
+          "weight": -1.736
+        },
+        {
+          "token": "for",
+          "weight": -1.691
+        },
+        {
+          "token": "it",
+          "weight": -1.654
+        },
+        {
+          "token": "charliehebdo http",
+          "weight": -1.646
+        },
+        {
+          "token": "right",
+          "weight": -1.609
+        },
+        {
+          "token": "not",
+          "weight": -1.581
+        },
+        {
+          "token": "these",
+          "weight": -1.567
+        },
+        {
+          "token": "solidarity",
+          "weight": -1.545
+        }
+      ]
+    },
+    "decision": "XLM-R — основна модель; TF-IDF + LR — прозора опорна / XLM-R is the main model; TF-IDF + LR is the transparent reference"
+  },
+  "errors": {
+    "pheme": {
+      "n": 6178,
+      "errors": 1544,
+      "fp": 883,
+      "fn": 661,
+      "slices": {
+        "event": [
+          {
+            "value": "charliehebdo",
+            "n": 2079,
+            "errorRate": 0.1659,
+            "fp": 242,
+            "fn": 103
+          },
+          {
+            "value": "ferguson",
+            "n": 1143,
+            "errorRate": 0.3027,
+            "fp": 263,
+            "fn": 83
+          },
+          {
+            "value": "germanwings-crash",
+            "n": 469,
+            "errorRate": 0.3625,
+            "fp": 149,
+            "fn": 21
+          },
+          {
+            "value": "gurlitt",
+            "n": 138,
+            "errorRate": 0.471,
+            "fp": 34,
+            "fn": 31
+          },
+          {
+            "value": "ottawashooting",
+            "n": 890,
+            "errorRate": 0.264,
+            "fp": 48,
+            "fn": 187
+          },
+          {
+            "value": "putinmissing",
+            "n": 238,
+            "errorRate": 0.4286,
+            "fp": 22,
+            "fn": 80
+          },
+          {
+            "value": "sydneysiege",
+            "n": 1221,
+            "errorRate": 0.2301,
+            "fp": 125,
+            "fn": 156
+          }
+        ],
+        "veracity": [
+          {
+            "value": "false",
+            "n": 402,
+            "errorRate": 0.2438,
+            "fp": 0,
+            "fn": 98
+          },
+          {
+            "value": "true",
+            "n": 1067,
+            "errorRate": 0.314,
+            "fp": 0,
+            "fn": 335
+          },
+          {
+            "value": "unverified",
+            "n": 690,
+            "errorRate": 0.3304,
+            "fp": 0,
+            "fn": 228
+          },
+          {
+            "value": "— (не чутка)",
+            "n": 4019,
+            "errorRate": 0.2197,
+            "fp": 883,
+            "fn": 0
+          }
+        ],
+        "breaking": [
+          {
+            "value": "False",
+            "n": 5707,
+            "errorRate": 0.2539,
+            "fp": 805,
+            "fn": 644
+          },
+          {
+            "value": "True",
+            "n": 471,
+            "errorRate": 0.2017,
+            "fp": 78,
+            "fn": 17
+          }
+        ],
+        "question": [
+          {
+            "value": "False",
+            "n": 5841,
+            "errorRate": 0.2488,
+            "fp": 848,
+            "fn": 605
+          },
+          {
+            "value": "True",
+            "n": 337,
+            "errorRate": 0.27,
+            "fp": 35,
+            "fn": 56
+          }
+        ],
+        "url": [
+          {
+            "value": "False",
+            "n": 2111,
+            "errorRate": 0.198,
+            "fp": 235,
+            "fn": 183
+          },
+          {
+            "value": "True",
+            "n": 4067,
+            "errorRate": 0.2769,
+            "fp": 648,
+            "fn": 478
+          }
+        ],
+        "long": [
+          {
+            "value": "False",
+            "n": 1269,
+            "errorRate": 0.2309,
+            "fp": 171,
+            "fn": 122
+          },
+          {
+            "value": "True",
+            "n": 4909,
+            "errorRate": 0.2548,
+            "fp": 712,
+            "fn": 539
+          }
+        ]
+      },
+      "putinmissing": {
+        "n": 238,
+        "errors": 102,
+        "fp": 22,
+        "fn": 80,
+        "questionShareRumours": 0.3333
+      }
+    },
+    "ukrainian": {
+      "n": 216,
+      "errors": 63,
+      "fp": 36,
+      "fn": 27,
+      "slices": {
+        "source": [
+          {
+            "value": "анонімне джерело",
+            "n": 26,
+            "errorRate": 0.4231,
+            "fp": 1,
+            "fn": 10
+          },
+          {
+            "value": "без явного джерела",
+            "n": 169,
+            "errorRate": 0.2426,
+            "fp": 25,
+            "fn": 16
+          },
+          {
+            "value": "офіційне джерело",
+            "n": 21,
+            "errorRate": 0.5238,
+            "fp": 10,
+            "fn": 1
+          }
+        ],
+        "casualties": [
+          {
+            "value": "False",
+            "n": 186,
+            "errorRate": 0.2419,
+            "fp": 19,
+            "fn": 26
+          },
+          {
+            "value": "True",
+            "n": 30,
+            "errorRate": 0.6,
+            "fp": 17,
+            "fn": 1
+          }
+        ]
+      }
+    },
+    "files": [
+      "results/error_analysis/pheme_top_errors.csv",
+      "results/error_analysis/putinmissing_errors.csv",
+      "results/error_analysis/ukrainian_top_errors.csv"
     ]
   }
 }
