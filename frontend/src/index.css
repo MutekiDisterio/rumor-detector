@@ -143,3 +143,14 @@ mark.mark-news { background: var(--news-bg); color: var(--news); border-radius: 
 .steps li { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
 .steps li::before { counter-increment: step; content: counter(step, decimal-leading-zero); display: block; font-size: 1.6rem; font-weight: 300; color: var(--primary); margin-bottom: 8px; }
 .section { margin: 40px 0; }
+
+/* Мітка-слово (топ-слова моделі) / word chip (model top words) */
+.chip {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-bottom: 6px;
+  background: var(--panel-2);
+  color: var(--primary);
+  border-radius: 0 10px 0 10px;
+  font-size: 13px;
+}

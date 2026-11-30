@@ -123,6 +123,9 @@ export interface ComparisonModel {
   pooled: Omit<MetricRow, 'name'>
   perEvent: Record<string, number>
   thresholds: Record<string, number>
+  stdEvents?: number
+  meanAuc?: number
+  seeds?: { n: number; meanF1: number; std: number; values: number[] }
 }
 
 export interface Experiments {
@@ -183,8 +186,85 @@ export interface Experiments {
     windows: Record<string, string>
     windowStats: Record<string, { meanReplies: number; noReplyShare: number }>
     features: string[]
-    variants: { name: string; meanF1: number; pooledF1: number; perEvent: Record<string, number>; vsText?: BootstrapTest }[]
+    /** Основний варіант, оголошений заздалегідь / primary variant declared in advance */
+    primary: {
+      name: string
+      meanF1: number
+      textF1: number
+      vsText: BootstrapTest
+      perEvent: Record<string, { text: number; withReplies: number; diff: number }>
+    }
+    sensitivity: { name: string; meanF1: number; vsText: BootstrapTest; pHolm: number; significantHolm: boolean }[]
+    reference: { name: string; meanF1: number; vsText: BootstrapTest }
+    curve: { n: number; meanF1: number; diff: number; ciLow: number; ciHigh: number; p: number; significant: boolean }[]
+    noReply: {
+      noReplyFlag: { meanF1: number; vsText: BootstrapTest }
+      threadsWithReplies: { share: number; vsText: BootstrapTest }
+    }
+    xlmrReplies: { meanF1: number; baseF1: number; vsText: BootstrapTest } | null
   }
+  /** Калібрування XLM-R (calibrate_xlmr.py) / XLM-R calibration */
+  calibration?: {
+    temperatureFinal: number
+    temperaturePerEvent: Record<string, number>
+    brierBefore: number
+    brierAfter: number
+    eceBefore: number
+    eceAfter: number
+    shareAbove95Before: number
+    shareAbove95After: number
+    reliabilityBefore: { bin: string; meanPred: number; fracRumour: number; n: number }[]
+    reliabilityAfter: { bin: string; meanPred: number; fracRumour: number; n: number }[]
+    serviceThreshold: { raw: number; calibrated: number }
+  }
+  /** Гіпотези H1, H2 (hypotheses.py) */
+  hypotheses?: {
+    H1: {
+      dedup: { total: number; retweets: number; exactDuplicates: number; nearDuplicates: number; kept: number }
+      randomPooledF1: number
+      loeoPooledF1: number
+      gapPooled: BootstrapTest
+      confirmed: boolean
+    }
+    H2: {
+      meanF1: { tfidf_lr: number; xlmr: number; stacking: number }
+      stackVsBest: BootstrapTest & { best: string }
+      stackVsBestPooled: BootstrapTest
+      mcnemar: { onlyA: number; onlyB: number; disagree: number; p: number }
+      kappa: number
+      confirmed: boolean
+    }
+  }
+  /** Вибір фінальної моделі (explain_models.py, bench_models.py) / final model choice */
+  finalModel?: {
+    table: {
+      name: string
+      enMeanF1: number | null
+      enStd: number | null
+      ukF1: number | null
+      ukCi: [number, number] | null
+      msPerPost: number | null
+      sizeMb: number | null
+      explainability: string
+    }[]
+    topWords: { C: number; rumour: { token: string; weight: number }[]; nonRumour: { token: string; weight: number }[] }
+    surrogate: { fidelity: number; fidelityPerEvent: Record<string, number>; usableAsExplanation: boolean }
+    decision: string
+  }
+  /** Аналіз помилок (error_analysis.py) / error analysis */
+  errors?: {
+    pheme: {
+      n: number; errors: number; fp: number; fn: number
+      slices: Record<string, { value: string; n: number; errorRate: number; fp: number; fn: number }[]>
+      putinmissing: { n: number; errors: number; fp: number; fn: number; questionShareRumours: number }
+    }
+    ukrainian: {
+      n: number; errors: number; fp: number; fn: number
+      slices: Record<string, { value: string; n: number; errorRate: number; fp: number; fn: number }[]>
+    }
+  }
+  /** κ Коена для українського набору (kappa_ukrainian.py) */
+  ukrainianAgreement?: { n: number; kappa: number; agreement: number; level: string; disagreements: number }
   /** Перевірка на українських постах з Telegram (eval_ukrainian.py) / Ukrainian Telegram check */
   ukrainian?: {
     size: number

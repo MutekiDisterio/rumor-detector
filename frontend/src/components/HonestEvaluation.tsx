@@ -15,6 +15,7 @@ const NAMES: Record<string, string> = {
   'text+feats+replies_k10': 'Текст + ознаки + текст перших 10 відповідей',
   'text+feats_t30': 'Текст + ознаки за перші 30 хв',
   'text+feats+replies_t30': 'Текст + ознаки + текст відповідей за 30 хв',
+  'text+replies_k10': 'Текст + текст перших 10 відповідей',
 }
 const name = (n: string) => NAMES[n] ?? n
 const f3 = (x: number) => x.toFixed(3)
@@ -74,18 +75,23 @@ export function HonestEvaluation({ data }: { data: Experiments }) {
           <h3>Чесне порівняння моделей</h3>
           <p className="muted">
             Leave-one-event-out на {events.length} подіях (без {cmp.protocol.excludedTestEvents.join(' і ')} — там майже самі чутки).
-            Параметр C і поріг підбираються лише на навчальних подіях. Метрика — macro-F1 для кожної події, усереднений.
+            Параметр C і поріг підбираються лише на навчальних подіях. Метрика — macro-F1 для кожної події, усереднений;
+            ± std — розкид між подіями. ROC-AUC не залежить від порогу.
           </p>
           <table className="table">
             <thead>
-              <tr><th>Сходинка</th><th>Модель</th><th>Середній F1</th><th>При порозі 0,5</th><th>Pooled F1</th><th>Precision</th><th>Recall</th></tr>
+              <tr><th>Сходинка</th><th>Модель</th><th>Середній F1 ± std</th><th>ROC-AUC</th><th>При порозі 0,5</th><th>Pooled F1</th><th>Precision</th><th>Recall</th></tr>
             </thead>
             <tbody>
               {cmp.models.map((m) => (
                 <tr key={m.name}>
                   <td>{m.step}</td>
                   <td>{m.title}</td>
-                  <td><b>{f3(m.meanF1)}</b></td>
+                  <td>
+                    <b>{f3(m.meanF1)}</b>{m.stdEvents !== undefined && <span className="muted"> ± {f3(m.stdEvents)}</span>}
+                    {m.seeds && <div className="muted" style={{ fontSize: 12 }}>{m.seeds.n} seed-и: {f3(m.seeds.meanF1)} ± {f3(m.seeds.std)}</div>}
+                  </td>
+                  <td>{m.meanAuc !== undefined ? f3(m.meanAuc) : '—'}</td>
                   <td className="muted">{f3(m.meanF1At05)}</td>
                   <td>{f3(m.pooled.f1)}</td>
                   <td>{f3(m.pooled.precision)}</td>
@@ -114,28 +120,75 @@ export function HonestEvaluation({ data }: { data: Experiments }) {
         </div>
       )}
 
-      {early && (
+      {early && early.primary && (
         <div className="card">
           <h3>Чи допомагають реакції рано</h3>
           <p className="muted">
-            Беруться лише ранні відповіді: перші 10 або ті, що з'явилися за 30 хвилин
-            (у середньому {early.windowStats.k10?.meanReplies} і {early.windowStats.t30?.meanReplies} відповіді
-            проти {early.windowStats.all?.meanReplies} за весь час). Кожен варіант порівнюється з «тільки текст».
+            Основний варіант оголошено заздалегідь: «текст поста + текст перших 10 відповідей» — відповіді людей
+            містять сумніви й спростування. Решта варіантів — аналіз чутливості з поправкою Holm.
+            У середньому в перших 10 відповідях {early.windowStats.k10?.meanReplies} відповіді, за весь час {early.windowStats.all?.meanReplies}.
           </p>
           <table className="table">
-            <thead><tr><th>Варіант</th><th>Середній F1</th><th>Різниця з «тільки текст»</th><th>95% інтервал</th><th>Висновок</th></tr></thead>
+            <thead><tr><th>Основний результат</th><th>Середній F1</th><th>Різниця</th><th>95% інтервал</th><th>p</th><th>Висновок</th></tr></thead>
             <tbody>
-              {early.variants.map((v) => (
-                <tr key={v.name}>
-                  <td>{name(v.name)}</td>
-                  <td><b>{f3(v.meanF1)}</b></td>
-                  <td>{v.vsText ? signed(v.vsText.diff) : '—'}</td>
-                  <td>{v.vsText ? `[${signed(v.vsText.ciLow)}; ${signed(v.vsText.ciHigh)}]` : '—'}</td>
-                  <td>{v.vsText ? <Verdict t={v.vsText} /> : <span className="muted">основа</span>}</td>
+              <tr><td>Тільки текст</td><td>{f3(early.primary.textF1)}</td><td>—</td><td>—</td><td>—</td><td className="muted">основа</td></tr>
+              <tr>
+                <td><b>Текст + текст перших 10 відповідей</b></td><td><b>{f3(early.primary.meanF1)}</b></td>
+                <td><b>{signed(early.primary.vsText.diff)}</b></td>
+                <td>[{signed(early.primary.vsText.ciLow)}; {signed(early.primary.vsText.ciHigh)}]</td>
+                <td>{early.primary.vsText.p.toFixed(3)}</td><td><Verdict t={early.primary.vsText} /></td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3 style={{ marginTop: 28 }}>Де реакції допомагають (по подіях)</h3>
+          <table className="table">
+            <thead><tr><th>Подія</th><th>Тільки текст</th><th>+ відповіді</th><th>Різниця</th></tr></thead>
+            <tbody>
+              {Object.entries(early.primary.perEvent).sort((a, b) => b[1].diff - a[1].diff).map(([ev, d]) => (
+                <tr key={ev}><td>{ev}</td><td>{f3(d.text)}</td><td>{f3(d.withReplies)}</td><td><b>{signed(d.diff)}</b></td></tr>
+              ))}
+            </tbody>
+          </table>
+
+          <h3 style={{ marginTop: 28 }}>Скільки чекати: приріст від кількості відповідей</h3>
+          <table className="table">
+            <thead><tr><th>Перших N відповідей</th><th>Середній F1</th><th>Різниця з текстом</th><th>95% інтервал</th><th>Висновок</th></tr></thead>
+            <tbody>
+              {early.curve.map((c) => (
+                <tr key={c.n}>
+                  <td>{c.n}</td><td>{f3(c.meanF1)}</td><td><b>{signed(c.diff)}</b></td>
+                  <td>[{signed(c.ciLow)}; {signed(c.ciHigh)}]</td>
+                  <td>{c.significant ? <span className="text-news">значуща</span> : <span className="muted">випадкова</span>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
+
+          <h3 style={{ marginTop: 28 }}>Аналіз чутливості (поправка Holm)</h3>
+          <table className="table">
+            <thead><tr><th>Варіант</th><th>Середній F1</th><th>Різниця з текстом</th><th>p</th><th>p після Holm</th><th>Висновок</th></tr></thead>
+            <tbody>
+              {early.sensitivity.map((v) => (
+                <tr key={v.name}>
+                  <td>{name(v.name)}</td><td>{f3(v.meanF1)}</td><td>{signed(v.vsText.diff)}</td>
+                  <td>{v.vsText.p.toFixed(3)}</td><td>{v.pHolm.toFixed(3)}</td>
+                  <td>{v.significantHolm ? <span className="text-news">значуща</span> : <span className="muted">випадкова</span>}</td>
+                </tr>
+              ))}
+              <tr className="muted">
+                <td>{name(early.reference.name)} (довідково, не ранні)</td><td>{f3(early.reference.meanF1)}</td>
+                <td>{signed(early.reference.vsText.diff)}</td><td>{early.reference.vsText.p.toFixed(3)}</td><td>—</td><td>—</td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="muted">
+            Ознака «0 відповідей»: F1 {f3(early.noReply.noReplyFlag.meanF1)}. Лише гілки, де відповіді є
+            ({Math.round(early.noReply.threadsWithReplies.share * 100)}%): приріст {signed(early.noReply.threadsWithReplies.vsText.diff)}{' '}
+            [{signed(early.noReply.threadsWithReplies.vsText.ciLow)}; {signed(early.noReply.threadsWithReplies.vsText.ciHigh)}].
+            {early.xlmrReplies && <> XLM-R з першими 10 відповідями: {f3(early.xlmrReplies.meanF1)} проти {f3(early.xlmrReplies.baseF1)}{' '}
+              ({signed(early.xlmrReplies.vsText.diff)}, [{signed(early.xlmrReplies.vsText.ciLow)}; {signed(early.xlmrReplies.vsText.ciHigh)}]).</>}
+          </p>
         </div>
       )}
 
