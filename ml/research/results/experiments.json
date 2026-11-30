@@ -2417,8 +2417,8 @@
           0.4033,
           0.4419
         ],
-        "msPerPost": null,
-        "sizeMb": null,
+        "msPerPost": 0.002,
+        "sizeMb": 0.0,
         "explainability": "немає (текст не читається)"
       },
       {
@@ -2431,8 +2431,8 @@
           0.3283,
           0.4519
         ],
-        "msPerPost": null,
-        "sizeMb": null,
+        "msPerPost": 0.014,
+        "sizeMb": 0.0,
         "explainability": "повна: видно спрацьовані правила"
       },
       {
@@ -2445,8 +2445,8 @@
           0.2096,
           0.3287
         ],
-        "msPerPost": null,
-        "sizeMb": null,
+        "msPerPost": 7.144,
+        "sizeMb": 0.75,
         "explainability": "внесок кожного слова"
       },
       {
@@ -2459,8 +2459,8 @@
           0.4449,
           0.5815
         ],
-        "msPerPost": null,
-        "sizeMb": null,
+        "msPerPost": 12.952,
+        "sizeMb": 480.08,
         "explainability": "немає (вектор не прив'язаний до слів)"
       },
       {
@@ -2482,8 +2482,8 @@
           0.5738,
           0.7116
         ],
-        "msPerPost": null,
-        "sizeMb": null,
+        "msPerPost": 29.701,
+        "sizeMb": 1076.99,
         "explainability": "через сурогат TF-IDF (вірність 79%)"
       }
     ],

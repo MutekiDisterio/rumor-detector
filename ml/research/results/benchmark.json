@@ -1,0 +1,28 @@
+{
+  "dummy": {
+    "msPerPost": 0.002,
+    "sizeMb": 0.0,
+    "n": 200
+  },
+  "rules": {
+    "msPerPost": 0.014,
+    "sizeMb": 0.0,
+    "n": 200
+  },
+  "tfidf_lr": {
+    "msPerPost": 7.144,
+    "sizeMb": 0.75,
+    "n": 200
+  },
+  "emb_lr": {
+    "msPerPost": 12.952,
+    "sizeMb": 480.08,
+    "n": 200,
+    "note": "LR + \u0435\u043d\u043a\u043e\u0434\u0435\u0440 MiniLM (\u043a\u0435\u0448 Hugging Face)"
+  },
+  "xlmr": {
+    "msPerPost": 29.701,
+    "sizeMb": 1076.99,
+    "n": 200
+  }
+}

@@ -55,6 +55,14 @@ def main() -> None:
             pred.predict(t)
         ms = (time.perf_counter() - t0) * 1000 / len(texts)
         mb = size_mb([models_dir / f for f in files])
+        if name == "emb_lr":
+            # Енкодер MiniLM лежить у кеші Hugging Face, а не в ml/models / the MiniLM encoder lives in the HF cache
+            try:
+                from huggingface_hub import scan_cache_dir
+                mb += round(sum(r.size_on_disk for r in scan_cache_dir().repos
+                                if "paraphrase-multilingual-MiniLM" in r.repo_id) / 1024 ** 2, 2)
+            except Exception:  # noqa: BLE001 — кеш недоступний / cache unavailable
+                pass
         bench[name] = {"msPerPost": round(ms, 3), "sizeMb": mb, "n": len(texts)}
         print(f"  {name:<9} {ms:9.3f} мс/пост / ms per post   {mb:8.2f} МБ / MB")
 
