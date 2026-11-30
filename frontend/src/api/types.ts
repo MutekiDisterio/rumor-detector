@@ -241,6 +241,7 @@ export interface Experiments {
       name: string
       enMeanF1: number | null
       enStd: number | null
+      enSeeds?: { n: number; meanF1: number; std: number } | null
       ukF1: number | null
       ukCi: [number, number] | null
       msPerPost: number | null

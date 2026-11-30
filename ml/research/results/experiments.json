@@ -1570,7 +1570,18 @@
         }
       }
     },
-    "xlmrReplies": null
+    "xlmrReplies": {
+      "meanF1": 0.6644,
+      "baseF1": 0.6599,
+      "vsText": {
+        "diff": 0.0046,
+        "ciLow": -0.012,
+        "ciHigh": 0.0199,
+        "p": 0.586,
+        "significant": false,
+        "n": 2000
+      }
+    }
   },
   "comparison": {
     "protocol": {
@@ -1789,7 +1800,17 @@
           "sydneysiege": 0.08
         },
         "stdEvents": 0.0946,
-        "meanAuc": 0.7499
+        "meanAuc": 0.7499,
+        "seeds": {
+          "n": 3,
+          "meanF1": 0.6527,
+          "std": 0.0064,
+          "values": [
+            0.6599,
+            0.6476,
+            0.6506
+          ]
+        }
       }
     ],
     "bootstrap": [
@@ -2390,6 +2411,7 @@
         "name": "dummy",
         "enMeanF1": 0.3657,
         "enStd": 0.0459,
+        "enSeeds": null,
         "ukF1": 0.424,
         "ukCi": [
           0.4033,
@@ -2403,6 +2425,7 @@
         "name": "rules",
         "enMeanF1": 0.5772,
         "enStd": 0.0374,
+        "enSeeds": null,
         "ukF1": 0.3899,
         "ukCi": [
           0.3283,
@@ -2416,6 +2439,7 @@
         "name": "tfidf_lr",
         "enMeanF1": 0.6522,
         "enStd": 0.0806,
+        "enSeeds": null,
         "ukF1": 0.2705,
         "ukCi": [
           0.2096,
@@ -2429,6 +2453,7 @@
         "name": "emb_lr",
         "enMeanF1": 0.6303,
         "enStd": 0.1104,
+        "enSeeds": null,
         "ukF1": 0.5136,
         "ukCi": [
           0.4449,
@@ -2442,6 +2467,16 @@
         "name": "xlmr",
         "enMeanF1": 0.6599,
         "enStd": 0.0946,
+        "enSeeds": {
+          "n": 3,
+          "meanF1": 0.6527,
+          "std": 0.0064,
+          "values": [
+            0.6599,
+            0.6476,
+            0.6506
+          ]
+        },
         "ukF1": 0.642,
         "ukCi": [
           0.5738,

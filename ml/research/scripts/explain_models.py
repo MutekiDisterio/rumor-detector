@@ -113,6 +113,7 @@ def main() -> None:
         per = list(m.get("perEvent", {}).values())
         u = uk.get(uk_name.get(name, name), {})
         table.append({"name": name, "enMeanF1": m.get("meanF1"), "enStd": round(float(np.std(per)), 4) if per else None,
+                      "enSeeds": m.get("seeds"),
                       "ukF1": u.get("f1"), "ukCi": [u.get("ciLow"), u.get("ciHigh")] if u else None,
                       "msPerPost": bench.get(name, {}).get("msPerPost"), "sizeMb": bench.get(name, {}).get("sizeMb"),
                       "explainability": explain[name]})

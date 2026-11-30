@@ -41,7 +41,10 @@ export function ReviewResults({ data }: { data: Experiments }) {
               {fm.table.map((r) => (
                 <tr key={r.name}>
                   <td>{NAMES[r.name] ?? r.name}</td>
-                  <td><b>{f3(r.enMeanF1)}</b>{r.enStd !== null && <span className="muted"> ± {f3(r.enStd)}</span>}</td>
+                  <td>
+                    <b>{f3(r.enMeanF1)}</b>{r.enStd !== null && <span className="muted"> ± {f3(r.enStd)}</span>}
+                    {r.enSeeds && <div className="muted" style={{ fontSize: 12 }}>{r.enSeeds.n} seed-и: {f3(r.enSeeds.meanF1)} ± {f3(r.enSeeds.std)}</div>}
+                  </td>
                   <td>{f3(r.ukF1)}{r.ukCi && <span className="muted"> [{f3(r.ukCi[0])}; {f3(r.ukCi[1])}]</span>}</td>
                   <td>{r.msPerPost !== null ? r.msPerPost.toFixed(2) : '—'}</td>
                   <td>{r.sizeMb !== null ? r.sizeMb.toFixed(1) : '—'}</td>
@@ -50,7 +53,7 @@ export function ReviewResults({ data }: { data: Experiments }) {
               ))}
             </tbody>
           </table>
-          <p><b>Висновок:</b> XLM-R — основна модель (найкраща англійською і єдина, що працює українською);
+          <p><b>Висновок:</b> XLM-R — основна модель: англійською вона на рівні TF-IDF (за трьома seed-ами), але єдина, що працює українською;
             TF-IDF + LR — прозора опорна модель, ваги якої показують, які слова роблять пост схожим на чутку.</p>
           <p className="muted">
             Обмеження: TF-IDF пояснює задачу, а не рішення XLM-R. Сурогат (TF-IDF, навчена на рішеннях XLM-R)
